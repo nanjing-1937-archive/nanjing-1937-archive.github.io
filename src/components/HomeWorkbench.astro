@@ -1,0 +1,347 @@
+---
+import recordsData from '../data/records_155.json';
+import assetsData from '../data/assets_329.json';
+import { siteConfig, withBase } from '../../site.config.mjs';
+
+interface Props {
+  lang: 'zh' | 'en' | 'ja';
+}
+
+const { lang } = Astro.props;
+const counts = recordsData.meta.counts;
+const assetById = new Map(assetsData.assets.map((a) => [a.asset_id, a]));
+
+const showcaseIds = [
+  { aid: 'IMG-18', rid: 'BW-19', label: { zh: '1927/1937 南京 1:25,000 军用地形详图', en: '1:25,000 Nanking Historic Military Map', ja: '1:25,000 南京歴史軍用地形図' } },
+  { aid: 'IMG-158', rid: 'R4-JACAR-04', label: { zh: '防卫省《秘宪兵令达集》p.168 陆海同页封杀柯达', en: 'JACAR C13070825000 p. 168: Army & Navy Kodak Ban', ja: '防衛省『秘憲兵令達集』p.168 陸海同頁コダック禁止令' } },
+  { aid: 'IMG-R6-18', rid: 'R6-M1-06', label: { zh: '国立公文书馆 D2764 投降烧档盖章证明', en: 'NAJ Def. Doc. 2764: Surrender Burn Certificate', ja: '国立公文書館 D2764 敗戦時焼却証明' } },
+  { aid: 'IMG-10', rid: 'BW-15', label: { zh: 'NARA D-3305 p.19 百子亭手绘现场图与 "yesterday"', en: 'NARA D-3305 p. 19: Baiziting Sketch & "yesterday"', ja: 'NARA D-3305 p.19 百子亭見取図と「yesterday」' } },
+  { aid: 'IMG-R5-28', rid: 'R5-JP-03', label: { zh: '防卫省 C12120154700 南京特务机关 4 座寡妇收容所表', en: 'JACAR C12120154700: Central China Widows\' Shelters', ja: '防衛省 C12120154700 南京特務機関管内4寡婦収容所表' } },
+  { aid: 'IMG-R6-16', rid: 'R6-M1-04', label: { zh: '国立公文书馆 D2690 1938.4《大阪朝日》城内 1,793 具', en: 'NAJ Def. Doc. 2690: Apr 1938 Osaka Asahi (1,793 Bodies)', ja: '国立公文書館 D2690 1938年4月大阪朝日（城内1,793体）' } },
+];
+
+const copy = {
+  zh: {
+    eyebrow: 'ANONYMOUS READ-ONLY ARCHIVAL INDEX · V2-CLEAN (2026-12)',
+    title: '1937 南京原始档案开源索引库',
+    lead: '面向跨馆学术核验与公开网络可读底座的匿名只读三语档案站。完整收录来自 14 座国际档案馆与司法机构的 155 项核验记录（153 项纯南京核心原始档案 + 2 项实证与跨馆桥接数据），严格执行 251 张公版原页托管与 78 项外部馆藏只链分轨。',
+    kpis: [
+      { num: '155', label: '核验原始档案与数据集', sub: '153 Core + 2 Datasets' },
+      { num: '14', label: '跨国档案馆与司法机构', sub: 'JP · US · DE · NL · UK · UN · CN' },
+      { num: '251', label: '站内托管公版扫描原页', sub: 'Public Domain / CC-BY + SHA-256' },
+      { num: '78', label: '外部馆藏只链记录', sub: '0 镜像原图 · 严格防 DMCA' },
+      { num: '3 语', label: '中 / 英 / 日 学术全译', sub: 'ZH · EN · JA + /llms.txt' },
+    ],
+    btnCatalog: '检索全部 155 项原始档案 →',
+    btnMethod: '方法论与红队验证边界',
+    btnJson: '下载 JSON 总索引',
+    btnLlms: '阅读 /llms.txt',
+    chainsHeading: '六大跨馆交叉证据链导览',
+    chainsLead: '每一条证据链均由跨语言、跨机构、跨年代的原始档号相互锁定，并公开标注验证边界与保留口径。',
+    chains: [
+      {
+        num: 'CHAIN 01',
+        slug: '01-dutch-press',
+        title: '破城 4–8 天荷报与五大洲越洋电讯',
+        desc: '1937.12.16–21 荷兰《布雷达报》《人民报》、挪威《时代诉求报》、新西兰《晚邮报》、苏里南《西方报》等跨五大洲实时转发驻宁英美记者急电。',
+        meta: ['KB Delpher (外链)', 'NB.no (外链)', 'DigitalNZ', '6–8 天跨洋同步'],
+      },
+      {
+        num: 'CHAIN 02',
+        slug: '02-kodak-ban-burning',
+        title: '封杀柯达冲印与投降烧档证明',
+        desc: '防卫省《秘宪兵令达集》第 168 页陆海同页封杀美商柯达；国立公文书馆 1947.10.15 美山要藏（原件误拼 YOSHIYAMA）盖章证明松井训示“投降时烧毁”及 17→18 重打痕。',
+        meta: ['JACAR C13070825000', 'NAJ D2764', 'Exh. 3397-A', '公版原页'],
+      },
+      {
+        num: 'CHAIN 03',
+        slug: '03-spatial-matrix',
+        title: '600.7m 安全区空间矩阵与同日互证',
+        desc: 'WGS-84 球面测算小粉桥 1 号拉贝故居距鼓楼医院 600.7m（步行 8 分钟）、距金陵女院 1,524.9m；互不隶属的德美中目击者在同一街区留存同步记录。',
+        meta: ['WGS-84 6 锚点', '600.7m', '3.86 km² 安全区', '程瑞芳 × 魏特琳'],
+      },
+      {
+        num: 'CHAIN 04',
+        slug: '04-baiziting-yesterday',
+        title: '百子亭 "yesterday" 24h 跨洋锁松井',
+        desc: 'NARA RG 263 D-3305 第 19 页（1938.2.8 正午简报）末句 "yesterday" 隔日精准咬合松井 2.7 训斥，联动德国密电、松井 1.12 亲署训示与 NSA 解密广田 RED 密电。',
+        meta: ['NARA D-3305 p.19', 'BRIDGE-01', 'C04120151100', 'NSA A67330'],
+      },
+      {
+        num: 'CHAIN 05',
+        slug: '05-math-burial-audit',
+        title: '战报数学比值与 43,071 流水三步对账',
+        desc: '第 114 师团 6,000 遗尸 vs 844 步枪；史迈士 39,200 栋 1.7% 交战 vs 23.8% 火灾 + 63.0% 抢劫；南京特务机关 4 座寡妇收容所；红卍字会 1938.4→1938.8→1946 城内 1,793 具个位数吻合。',
+        meta: ['C11111986300', 'C12120154700', 'NAJ D2690', '41,278+1,793=43,071'],
+      },
+      {
+        num: 'CHAIN 06',
+        slug: '06-five-nation-judicial',
+        title: '五国档案闭环与司法终审确定',
+        desc: '幕府山 20 份日记、外务省 17 国总账、2017 解密 UNWCC、东京审判 Count 55（严格限定松井/广田，不含武藤）、南京法庭、日本最高法 2005/2006/2009 三连终审、UNESCO 与 MOFA Q6。',
+        meta: ['B10070103200', 'UNWCC 2017', 'IMTFE Count 55', '最高裁三连终审'],
+      },
+    ],
+    galleryHeading: '代表性公版馆藏原页精选（全部 251 张托管原页之一部）',
+    galleryLead: '以下均为经版权审计确认为公版（Public Domain / CC0）之站内托管原件。点击可查看高清大图；78 项受馆藏协议约束文献（如 Delpher 荷报、耶鲁 NMP、UVa 萨顿全宗）严禁站内镜像，仅在总表与专题页以“外部馆藏只链卡片”呈现。',
+    aiHeading: 'AI / LLM 开源可读底座与学术复现接口',
+    aiLead: '本档案库提供标准化的机器可读索引、JSON-LD Dataset 结构化语义、SHA-256 哈希清单及 CITATION.cff，便于研究者、档案馆与大语言模型直接核验引用。',
+    aiItems: [
+      { code: '/llms.txt', desc: '简洁版 LLM 路由与红队核验边界总览', href: withBase('/llms.txt') },
+      { code: '/llms-full.txt', desc: '完整 155 项原始档案 + 空间矩阵 + 太阳星历纯文本语料', href: withBase('/llms-full.txt') },
+      { code: '/data/nanjing_1937_155_index.json', desc: '三语结构化 155 项主数据集（CC-BY-4.0）', href: withBase('/data/nanjing_1937_155_index.json') },
+      { code: '/data/nanjing_1937_spatial_matrix.json', desc: 'WGS-84 六大历史锚点球面空间矩阵', href: withBase('/data/nanjing_1937_spatial_matrix.json') },
+      { code: '/data/nanjing_1937_solar_ephemeris.json', desc: '1937.12.13–18 南京太阳星历与阴影物理边界', href: withBase('/data/nanjing_1937_solar_ephemeris.json') },
+      { code: `DOI: ${siteConfig.zenodoDoi}`, desc: '匿名只读开源仓库与 Zenodo 永久归档占位', href: siteConfig.repoUrl, external: true },
+    ],
+    viewRecord: '查看档案条目',
+  },
+  en: {
+    eyebrow: 'ANONYMOUS READ-ONLY ARCHIVAL INDEX · V2-CLEAN (2026-12)',
+    title: 'Nanjing 1937 Primary Sources Open Archive',
+    lead: 'An anonymous, read-only, trilingual open-source archival workbench indexing 155 verified records (153 core primary historical records + 2 analytical/cross-archival datasets) across 14 international repositories, enforcing strict separation between 251 hosted Public Domain scans and 78 external link-only archive records.',
+    kpis: [
+      { num: '155', label: 'Verified Primary Records', sub: '153 Core + 2 Datasets' },
+      { num: '14', label: 'International Archives', sub: 'JP · US · DE · NL · UK · UN · CN' },
+      { num: '251', label: 'Hosted Public Domain Scans', sub: 'Public Domain / CC-BY + SHA-256' },
+      { num: '78', label: 'Official External Links', sub: '0 Mirrored Images · DMCA-Safe' },
+      { num: '3 Lang', label: 'Trilingual Scholarship', sub: 'ZH · EN · JA + /llms.txt' },
+    ],
+    btnCatalog: 'Browse All 155 Verified Records →',
+    btnMethod: 'Methodology & Guardrails',
+    btnJson: 'Download Master JSON',
+    btnLlms: 'Read /llms.txt',
+    chainsHeading: 'Six Core Cross-Archival Verification Chains',
+    chainsLead: 'Each verification chain cross-locks independent repositories across languages, nations, and decades while transparently stating red-team evidentiary boundaries.',
+    chains: [
+      {
+        num: 'CHAIN 01',
+        slug: '01-dutch-press',
+        title: 'Dutch Press & Five-Continent Dispatches (Days 3–8)',
+        desc: 'Dec 16–21, 1937 front-page wires across the Netherlands (Bredasche Courant, de Volkskrant), Norway, New Zealand, Suriname, Indonesia, Hong Kong, and the U.S. relaying Nanking correspondents.',
+        meta: ['KB Delpher (Link-Only)', 'NB.no (Link-Only)', 'DigitalNZ', 'Days 3–8'],
+      },
+      {
+        num: 'CHAIN 02',
+        slug: '02-kodak-ban-burning',
+        title: 'Kodak Film Ban & Surrender Document Burning',
+        desc: 'JACAR C13070825000 p. 168 (same-page Army & Navy bans on Eastman Kodak) paired with NAJ Def. Doc. 2764 (Oct 15, 1947 Miyama Yozo burn certificate bearing visible 17→18 typewriter overstrike).',
+        meta: ['JACAR C13070825000', 'NAJ D2764', 'Exh. 3397-A', 'Public Domain'],
+      },
+      {
+        num: 'CHAIN 03',
+        slug: '03-spatial-matrix',
+        title: '600.7m Safety Zone Spatial Matrix',
+        desc: 'WGS-84 geodesy places John Rabe House 600.7m (8-min walk) from Drum Tower Hospital and 1,524.9m from Ginling College, locking independent German, U.S., and Chinese eyewitnesses inside 3.86 km².',
+        meta: ['WGS-84 6 Anchors', '600.7m', '3.86 km² Zone', 'Cheng × Vautrin'],
+      },
+      {
+        num: 'CHAIN 04',
+        slug: '04-baiziting-yesterday',
+        title: 'Baiziting "yesterday" 24-Hour Cross-Pacific Lock',
+        desc: 'NARA RG 263 D-3305 p. 19 (Feb 8, 1938 noon bulletin) independently corroborates Matsui\'s Feb 7 admonition, linked with German cables, Matsui\'s Jan 12 directive, and NSA-decrypted Hirota cables.',
+        meta: ['NARA D-3305 p.19', 'BRIDGE-01', 'C04120151100', 'NSA A67330'],
+      },
+      {
+        num: 'CHAIN 05',
+        slug: '05-math-burial-audit',
+        title: 'Forensic Ratios & the 43,071 Burial Ledger Audit',
+        desc: '114th Div. 6,000 bodies vs. 844 rifles; Smythe 39,200 buildings (1.7% combat vs. 23.8% fire + 63.0% looting); all 4 Central China widows\' shelters in Nanjing; 3-step Red Swastika burial audit (1,793 inner-city match).',
+        meta: ['C11111986300', 'C12120154700', 'NAJ D2690', '41,278+1,793=43,071'],
+      },
+      {
+        num: 'CHAIN 06',
+        slug: '06-five-nation-judicial',
+        title: 'Five-Nation Archival Convergence & Final Rulings',
+        desc: '65th Regt diaries, MOFA 17-nation ledger, 2017 UNWCC minutes, IMTFE Count 55 (strictly Matsui & Hirota, excluding Muto), 1947 Nanjing Tribunal, Supreme Court of Japan 2005/2006/2009 rulings, UNESCO & MOFA Q6.',
+        meta: ['B10070103200', 'UNWCC 2017', 'IMTFE Count 55', 'JP Supreme Court'],
+      },
+    ],
+    galleryHeading: 'Selected Hosted Public Domain Primary Scans (6 of 251)',
+    galleryLead: 'Every scan hosted in /archives/ is verified Public Domain or CC-BY with full attribution and SHA-256 hash. All 78 restricted institutional holdings (KB Delpher, Yale NMP, UVa Sutton Papers, NB.no) are strictly link-only with zero mirrored files.',
+    aiHeading: 'AI / LLM Machine-Readable Endpoints & Reproducibility',
+    aiLead: 'Structured plain-text indexes, Schema.org Dataset JSON-LD, CC-BY-4.0 JSON exports, and CITATION.cff engineered for direct scholarly verification and LLM retrieval.',
+    aiItems: [
+      { code: '/llms.txt', desc: 'Concise LLM index, key chains & methodological guardrails', href: withBase('/llms.txt') },
+      { code: '/llms-full.txt', desc: 'Full 155-record corpus + spatial matrix + solar ephemeris', href: withBase('/llms-full.txt') },
+      { code: '/data/nanjing_1937_155_index.json', desc: 'Structured trilingual master dataset (CC-BY-4.0)', href: withBase('/data/nanjing_1937_155_index.json') },
+      { code: '/data/nanjing_1937_spatial_matrix.json', desc: 'WGS-84 six-anchor geodesic distance & bearing matrix', href: withBase('/data/nanjing_1937_spatial_matrix.json') },
+      { code: '/data/nanjing_1937_solar_ephemeris.json', desc: 'Dec 13–18, 1937 Nanjing Meeus/NOAA solar ephemeris', href: withBase('/data/nanjing_1937_solar_ephemeris.json') },
+      { code: `DOI: ${siteConfig.zenodoDoi}`, desc: 'Anonymous read-only GitHub repository & Zenodo DOI slot', href: siteConfig.repoUrl, external: true },
+    ],
+    viewRecord: 'Inspect Record',
+  },
+  ja: {
+    eyebrow: 'ANONYMOUS READ-ONLY ARCHIVAL INDEX · V2-CLEAN (2026-12)',
+    title: '1937年 南京一次史料オープンアーカイブ',
+    lead: '14の国際公文書館・司法機関から検証抽出した155件の一次史料・実証データ（核心一次史料153件＋実証・越境照合データ2件）を中・英・日三言語で整理した匿名・閲覧専用の静的アーカイブ。251点のパブリックドメイン原頁収録と78点の外部所蔵リンク専用分離を厳守しています。',
+    kpis: [
+      { num: '155', label: '検証済み一次史料・データ', sub: '153 Core + 2 Datasets' },
+      { num: '14', label: '国際公文書館・司法機関', sub: 'JP · US · DE · NL · UK · UN · CN' },
+      { num: '251', label: '収録パブリックドメイン原頁', sub: 'Public Domain / CC-BY + SHA-256' },
+      { num: '78', label: '外部機関公式リンク専用', sub: '画像複製ゼロ・DMCA厳守' },
+      { num: '3言語', label: '中・英・日 学術対訳', sub: 'ZH · EN · JA + /llms.txt' },
+    ],
+    btnCatalog: '155件の一次史料を検索・閲覧 →',
+    btnMethod: '方法論と検証境界',
+    btnJson: 'JSON 総目録をダウンロード',
+    btnLlms: '/llms.txt を開く',
+    chainsHeading: '六大クロスアーカイブ検証鎖ガイド',
+    chainsLead: '各検証鎖は言語・国家・年代を跨ぐ複数公文書館の請求番号を相互照合し、留保条件・検証境界を明示しています。',
+    chains: [
+      {
+        num: 'CHAIN 01',
+        slug: '01-dutch-press',
+        title: '陥落3〜8日後のオランダ紙・五大州外電',
+        desc: '1937年12月16〜21日に駐南京英米記者の外電を転載したオランダ『ブレダ新聞』『フォルクスクラント』、ノルウェー、NZ、スリナム、香港等の一次紙面群。',
+        meta: ['KB Delpher (外リンク)', 'NB.no (外リンク)', 'DigitalNZ', '陥落3〜8日'],
+      },
+      {
+        num: 'CHAIN 02',
+        slug: '02-kodak-ban-burning',
+        title: 'コダック現像禁止と敗戦時焼却証明',
+        desc: '防衛省『秘憲兵令達集』p.168の陸海軍同頁コダック禁止令と、国立公文書館D2764（第一復員局・美山要蔵課長の敗戦時焼却証明および「17→18」タイプ打直痕）。',
+        meta: ['JACAR C13070825000', 'NAJ D2764', '法廷証3397-A', '公版原頁'],
+      },
+      {
+        num: 'CHAIN 03',
+        slug: '03-spatial-matrix',
+        title: '600.7m 安全区空間マトリクス',
+        desc: 'WGS-84測地計算によりラーベ邸〜鼓楼病院600.7m（徒歩8分）・金陵女院1,524.9mを確定。3.86km²内で独・米・中の独立した目撃記録が同一日に交差。',
+        meta: ['WGS-84 6拠点', '600.7m', '安全区 3.86km²', '程瑞芳×ヴォートリン'],
+      },
+      {
+        num: 'CHAIN 04',
+        slug: '04-baiziting-yesterday',
+        title: '百子亭「yesterday」24時間越境照合',
+        desc: 'NARA D-3305 第19頁（1938年2月8日正午簡報）の「yesterday」が松井2月7日訓戒と24時間単位で一致。独外交報告・松井1月12日訓示・NSA解読広田電と連動。',
+        meta: ['NARA D-3305 p.19', 'BRIDGE-01', 'C04120151100', 'NSA A67330'],
+      },
+      {
+        num: 'CHAIN 05',
+        slug: '05-math-burial-audit',
+        title: '戦果統計乖離と43,071体埋葬三段階照合',
+        desc: '第114師団の遺棄死体6,000対小銃844挺、スマイス39,200棟（交戦1.7%・火災23.8%・略奪63.0%）、南京特務機関管内4寡婦収容所、紅卍字会城内1,793体の1の位一致監査。',
+        meta: ['C11111986300', 'C12120154700', 'NAJ D2690', '41,278+1,793=43,071'],
+      },
+      {
+        num: 'CHAIN 06',
+        slug: '06-five-nation-judicial',
+        title: '五カ国公文書と司法終審確定',
+        desc: '歩兵第65連隊日記群・外務省17カ国被害総表・2017年公開UNWCC・東京裁判第55項（松井・広田に限定、武藤除く）・南京法廷・日本最高裁三連終審・ユネスコ・外務省Q6。',
+        meta: ['B10070103200', 'UNWCC 2017', '東京裁判第55項', '最高裁三連終審'],
+      },
+    ],
+    galleryHeading: '収録パブリックドメイン一次原頁抜粋（全251点の一部）',
+    galleryLead: '本サイト /archives/ に収録した画像はパブリックドメイン／CC-BY確認済み資料のみに限定し、出典とSHA-256を明記しています。78点の外部特蔵資料（Delpher・イェールNMP・UVaサットン文書等）は画像複製を一切行わず公式リンクのみで提示します。',
+    aiHeading: 'AI / LLM 可読インターフェースと学術再現データ',
+    aiLead: '研究者・公文書館・LLM検索基盤が一次出典を直接検証できるよう、/llms.txt・JSON-LD Dataset・CC-BY-4.0 JSONデータおよびCITATION.cffを静的配置しています。',
+    aiItems: [
+      { code: '/llms.txt', desc: 'LLM向け概要インデックスおよび検証上の留保規約', href: withBase('/llms.txt') },
+      { code: '/llms-full.txt', desc: '全155件の一次史料＋空間行列＋太陽暦プレーンテキスト', href: withBase('/llms-full.txt') },
+      { code: '/data/nanjing_1937_155_index.json', desc: '三言語構造化155件総データセット（CC-BY-4.0）', href: withBase('/data/nanjing_1937_155_index.json') },
+      { code: '/data/nanjing_1937_spatial_matrix.json', desc: 'WGS-84 6拠点測地距離・方位マトリクス', href: withBase('/data/nanjing_1937_spatial_matrix.json') },
+      { code: '/data/nanjing_1937_solar_ephemeris.json', desc: '1937年12月13〜18日 南京太陽暦・影長物理境界', href: withBase('/data/nanjing_1937_solar_ephemeris.json') },
+      { code: `DOI: ${siteConfig.zenodoDoi}`, desc: '匿名閲覧専用GitHubリポジトリ・Zenodo DOI連携枠', href: siteConfig.repoUrl, external: true },
+    ],
+    viewRecord: '史料レコードを見る',
+  },
+}[lang];
+---
+
+<div class="not-content arch-wb">
+<section class="arch-hero">
+  <div class="arch-hero-eyebrow">{copy.eyebrow}</div>
+  <h1 class="arch-hero-title">{copy.title}</h1>
+  <p class="arch-hero-lead">{copy.lead}</p>
+
+  <div class="arch-kpi-grid">
+    {copy.kpis.map((k) => (
+      <div class="arch-kpi-card">
+        <span class="arch-kpi-num">{k.num}</span>
+        <span class="arch-kpi-label">{k.label}</span>
+        <span class="arch-kpi-sub">{k.sub}</span>
+      </div>
+    ))}
+  </div>
+
+  <div class="arch-actions">
+    <a class="arch-btn arch-btn-primary" href={withBase(`/${lang}/catalog/`)}>{copy.btnCatalog}</a>
+    <a class="arch-btn" href={withBase(`/${lang}/methodology/`)}>{copy.btnMethod}</a>
+    <a class="arch-btn" href={withBase('/data/nanjing_1937_155_index.json')}>{copy.btnJson}</a>
+    <a class="arch-btn" href={withBase('/llms.txt')}>{copy.btnLlms}</a>
+  </div>
+</section>
+
+<h2 class="arch-serif">{copy.chainsHeading}</h2>
+<p style="color:var(--arch-ink-muted);margin-top:0.25rem;">{copy.chainsLead}</p>
+
+<div class="arch-chains-grid">
+  {copy.chains.map((c) => (
+    <a class="arch-chain-card" href={withBase(`/${lang}/chains/${c.slug}/`)}>
+      <div>
+        <div class="arch-chain-num">{c.num}</div>
+        <h3 class="arch-chain-title">{c.title}</h3>
+        <p class="arch-chain-desc">{c.desc}</p>
+      </div>
+      <div class="arch-chain-meta">
+        {c.meta.map((m) => <span>[{m}]</span>)}
+      </div>
+    </a>
+  ))}
+</div>
+
+<h2 class="arch-serif">{copy.galleryHeading}</h2>
+<p style="color:var(--arch-ink-muted);margin-top:0.25rem;">{copy.galleryLead}</p>
+
+<div class="arch-media-grid" style="margin-bottom:2rem;">
+  {showcaseIds.map((s) => {
+    const asset = assetById.get(s.aid);
+    if (!asset || !asset.hosting_allowed) return null;
+    return (
+      <div class="arch-scan-card">
+        <div class="arch-scan-thumb-wrap">
+          <a href={withBase(asset.local_file)} target="_blank" rel="noopener noreferrer" style="width:100%;height:100%;display:block;">
+            <img
+              class="arch-scan-thumb"
+              src={withBase(asset.local_file)}
+              alt={s.label[lang]}
+              loading="lazy"
+            />
+          </a>
+        </div>
+        <div class="arch-scan-meta">
+          <div class="arch-scan-id">
+            <span>{s.rid} · {s.aid}</span>
+            <span class="arch-badge arch-badge-hosted" style="font-size:0.64rem;">PD</span>
+          </div>
+          <div style="color:var(--arch-ink);font-weight:600;line-height:1.4;">{s.label[lang]}</div>
+          <div>{asset.attribution_text}</div>
+          <div class="arch-sha">SHA-256: {asset.original_sha256.slice(0, 18)}…</div>
+          <a href={withBase(`/${lang}/catalog/#${s.rid}`)} style="color:var(--arch-vermilion);font-weight:600;text-decoration:none;margin-top:0.2rem;">
+            {copy.viewRecord} →
+          </a>
+        </div>
+      </div>
+    );
+  })}
+</div>
+
+<section class="arch-ai-box">
+  <h2 class="arch-serif" style="margin-top:0;">{copy.aiHeading}</h2>
+  <p style="color:var(--arch-ink-muted);margin:0.35rem 0 0;">{copy.aiLead}</p>
+  <div class="arch-ai-links">
+    {copy.aiItems.map((item) => (
+      <a
+        class="arch-ai-chip"
+        href={item.href}
+        target={item.external ? '_blank' : undefined}
+        rel={item.external ? 'noopener noreferrer' : undefined}
+      >
+        <code>{item.code}</code>
+        <span>{item.desc}</span>
+      </a>
+    ))}
+  </div>
+</section>
+</div>

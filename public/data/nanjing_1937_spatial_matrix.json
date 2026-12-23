@@ -1,0 +1,840 @@
+{
+  "metadata": {
+    "project": "1937 南京刑侦拼图 · 六大核心历史锚点球面空间矩阵",
+    "crs": "WGS-84 (EPSG:4326, zero GCJ-02 offset)",
+    "earth_model": "Spherical Haversine (IUGG mean radius R = 6371008.8 m)",
+    "local_3d_origin": {
+      "anchor_id": "rabe_house",
+      "name_zh": "小粉桥1号拉贝故居",
+      "lat": 32.05269,
+      "lon": 118.778082,
+      "blender_axis_convention": "+X = East (km), +Y = North (km), +Z = Elevation"
+    },
+    "generated_at_utc": "2026-12-22T15:41:10Z"
+  },
+  "anchors": [
+    {
+      "id": "rabe_house",
+      "name_zh": "小粉桥1号拉贝故居",
+      "name_en": "John Rabe House (1 Xiaofenqiao)",
+      "role": "南京安全区国际委员会主席住所及难民庇护所（600余名难民）",
+      "lat": 32.05269,
+      "lon": 118.778082,
+      "precision": "building_exact",
+      "osm_source": "OSM tourism/museum: 拉贝故居, 鼓楼区小粉桥 (WGS-84)",
+      "in_safety_zone": true,
+      "local_enu_from_rabe_house": {
+        "east_m": 0.0,
+        "north_m": 0.0,
+        "blender_x_km": 0.0,
+        "blender_y_km": 0.0
+      }
+    },
+    {
+      "id": "drum_tower_hospital",
+      "name_zh": "鼓楼医院",
+      "name_en": "Nanjing Drum Tower Hospital (University Hospital)",
+      "role": "沦陷期间南京唯一正常运转的外科救治医院（罗伯特·威尔逊医生主刀）",
+      "lat": 32.058088,
+      "lon": 118.777831,
+      "precision": "campus_exact",
+      "osm_source": "OSM amenity/hospital: 南京鼓楼医院, 中山路321号 (WGS-84)",
+      "in_safety_zone": true,
+      "local_enu_from_rabe_house": {
+        "east_m": -23.7,
+        "north_m": 600.2,
+        "blender_x_km": -0.0237,
+        "blender_y_km": 0.6002
+      }
+    },
+    {
+      "id": "ginling_college",
+      "name_zh": "金陵女子文理学院",
+      "name_en": "Ginling College (now NNU Suiyuan Campus)",
+      "role": "明妮·魏特琳主持的妇女儿童专设难民收容所（高峰期收容逾万人）",
+      "lat": 32.055028,
+      "lon": 118.762138,
+      "precision": "campus_exact",
+      "osm_source": "OSM amenity/university: 南京师范大学随园校区, 宁海路122号 (WGS-84)",
+      "in_safety_zone": true,
+      "local_enu_from_rabe_house": {
+        "east_m": -1502.6,
+        "north_m": 260.0,
+        "blender_x_km": -1.5026,
+        "blender_y_km": 0.26
+      }
+    },
+    {
+      "id": "xinlukou_no5",
+      "name_zh": "新路口5号",
+      "name_en": "5 Xinlukou (Xia Shuqin Family Case Site)",
+      "role": "1937-12-13 城南中华门内东侧夏淑琴家灭门案发地，约翰·马吉16mm胶片一手原始证据现场",
+      "lat": 32.013464,
+      "lon": 118.782258,
+      "precision": "historic_district_centroid (~250m)",
+      "osm_source": "OSM place/city_block: 老门东历史文化街区核心点（中华门内东侧门东旧址区，原门牌因城建已不存，距中华门城堡约555m）",
+      "in_safety_zone": false,
+      "local_enu_from_rabe_house": {
+        "east_m": 393.6,
+        "north_m": -4361.7,
+        "blender_x_km": 0.3936,
+        "blender_y_km": -4.3617
+      }
+    },
+    {
+      "id": "xiaguan_riverfront",
+      "name_zh": "下关江边",
+      "name_en": "Xiaguan Yangtze Riverfront (Zhongshan Wharf Ref.)",
+      "role": "长江南岸主要渡口与大规模军民渡江避难/沿岸屠杀发生江段代表点",
+      "lat": 32.089957,
+      "lon": 118.727692,
+      "precision": "wharf_exact",
+      "osm_source": "OSM amenity/ferry_terminal: 中山码头, 下关江边南路 (WGS-84)",
+      "in_safety_zone": false,
+      "local_enu_from_rabe_house": {
+        "east_m": -4748.0,
+        "north_m": 4143.9,
+        "blender_x_km": -4.748,
+        "blender_y_km": 4.1439
+      }
+    },
+    {
+      "id": "mufushan_caoxiexia",
+      "name_zh": "幕府山/草鞋峡",
+      "name_en": "Mufushan / Caoxiexia Massacre Site",
+      "role": "1937-12-18 夜间幕府山北麓江滩大规模集体屠杀（草鞋峡丛葬地原址）",
+      "lat": 32.11863,
+      "lon": 118.766349,
+      "precision": "memorial_exact",
+      "osm_source": "OSM historic/grave: 草鞋峡丛葬地, 幕府山街道永济大道 (WGS-84)",
+      "in_safety_zone": false,
+      "local_enu_from_rabe_house": {
+        "east_m": -1105.4,
+        "north_m": 7332.2,
+        "blender_x_km": -1.1054,
+        "blender_y_km": 7.3322
+      }
+    }
+  ],
+  "summary_insights": {
+    "closest_pair": {
+      "from_id": "rabe_house",
+      "from_name_zh": "小粉桥1号拉贝故居",
+      "to_id": "drum_tower_hospital",
+      "to_name_zh": "鼓楼医院",
+      "distance_m": 600.7,
+      "distance_km": 0.601,
+      "bearing_from_to_deg": 357.74,
+      "bearing_from_to_compass": {
+        "en": "N",
+        "zh": "正北"
+      },
+      "bearing_to_from_deg": 177.74,
+      "bearing_to_from_compass": {
+        "en": "S",
+        "zh": "正南"
+      },
+      "est_straight_walk_min": 8.0
+    },
+    "farthest_pair": {
+      "from_id": "xinlukou_no5",
+      "from_name_zh": "新路口5号",
+      "to_id": "mufushan_caoxiexia",
+      "to_name_zh": "幕府山/草鞋峡",
+      "distance_m": 11789.6,
+      "distance_km": 11.79,
+      "bearing_from_to_deg": 352.7,
+      "bearing_from_to_compass": {
+        "en": "N",
+        "zh": "正北"
+      },
+      "bearing_to_from_deg": 172.69,
+      "bearing_to_from_compass": {
+        "en": "S",
+        "zh": "正南"
+      },
+      "est_straight_walk_min": 157.2
+    },
+    "safety_zone_triangle_max_span_km": 1.525,
+    "note": "安全区三大核心节点（拉贝故居-鼓楼医院-金陵女大）构成一个最大跨度仅 ~1.54 km 的紧凑步行三角（步行 8–21 分钟即可互通支援），而城南新路口5号、西北下关江边与正北幕府山/草鞋峡分别位于 4.4–7.4 km 外的沦陷杀戮外环，形成鲜明的空间对照。"
+  },
+  "pairwise_undirected": [
+    {
+      "from_id": "rabe_house",
+      "from_name_zh": "小粉桥1号拉贝故居",
+      "to_id": "drum_tower_hospital",
+      "to_name_zh": "鼓楼医院",
+      "distance_m": 600.7,
+      "distance_km": 0.601,
+      "bearing_from_to_deg": 357.74,
+      "bearing_from_to_compass": {
+        "en": "N",
+        "zh": "正北"
+      },
+      "bearing_to_from_deg": 177.74,
+      "bearing_to_from_compass": {
+        "en": "S",
+        "zh": "正南"
+      },
+      "est_straight_walk_min": 8.0
+    },
+    {
+      "from_id": "drum_tower_hospital",
+      "from_name_zh": "鼓楼医院",
+      "to_id": "ginling_college",
+      "to_name_zh": "金陵女子文理学院",
+      "distance_m": 1517.6,
+      "distance_km": 1.518,
+      "bearing_from_to_deg": 257.05,
+      "bearing_from_to_compass": {
+        "en": "WSW",
+        "zh": "西偏南"
+      },
+      "bearing_to_from_deg": 77.04,
+      "bearing_to_from_compass": {
+        "en": "ENE",
+        "zh": "东偏北"
+      },
+      "est_straight_walk_min": 20.2
+    },
+    {
+      "from_id": "rabe_house",
+      "from_name_zh": "小粉桥1号拉贝故居",
+      "to_id": "ginling_college",
+      "to_name_zh": "金陵女子文理学院",
+      "distance_m": 1524.9,
+      "distance_km": 1.525,
+      "bearing_from_to_deg": 279.82,
+      "bearing_from_to_compass": {
+        "en": "W",
+        "zh": "正西"
+      },
+      "bearing_to_from_deg": 99.81,
+      "bearing_to_from_compass": {
+        "en": "E",
+        "zh": "正东"
+      },
+      "est_straight_walk_min": 20.3
+    },
+    {
+      "from_id": "rabe_house",
+      "from_name_zh": "小粉桥1号拉贝故居",
+      "to_id": "xinlukou_no5",
+      "to_name_zh": "新路口5号",
+      "distance_m": 4379.5,
+      "distance_km": 4.379,
+      "bearing_from_to_deg": 174.84,
+      "bearing_from_to_compass": {
+        "en": "S",
+        "zh": "正南"
+      },
+      "bearing_to_from_deg": 354.84,
+      "bearing_to_from_compass": {
+        "en": "N",
+        "zh": "正北"
+      },
+      "est_straight_walk_min": 58.4
+    },
+    {
+      "from_id": "xiaguan_riverfront",
+      "from_name_zh": "下关江边",
+      "to_id": "mufushan_caoxiexia",
+      "to_name_zh": "幕府山/草鞋峡",
+      "distance_m": 4839.8,
+      "distance_km": 4.84,
+      "bearing_from_to_deg": 48.78,
+      "bearing_from_to_compass": {
+        "en": "NE",
+        "zh": "东北"
+      },
+      "bearing_to_from_deg": 228.8,
+      "bearing_to_from_compass": {
+        "en": "SW",
+        "zh": "西南"
+      },
+      "est_straight_walk_min": 64.5
+    },
+    {
+      "from_id": "drum_tower_hospital",
+      "from_name_zh": "鼓楼医院",
+      "to_id": "xinlukou_no5",
+      "to_name_zh": "新路口5号",
+      "distance_m": 4979.5,
+      "distance_km": 4.979,
+      "bearing_from_to_deg": 175.19,
+      "bearing_from_to_compass": {
+        "en": "S",
+        "zh": "正南"
+      },
+      "bearing_to_from_deg": 355.19,
+      "bearing_to_from_compass": {
+        "en": "N",
+        "zh": "正北"
+      },
+      "est_straight_walk_min": 66.4
+    },
+    {
+      "from_id": "ginling_college",
+      "from_name_zh": "金陵女子文理学院",
+      "to_id": "xinlukou_no5",
+      "to_name_zh": "新路口5号",
+      "distance_m": 4995.7,
+      "distance_km": 4.996,
+      "bearing_from_to_deg": 157.68,
+      "bearing_from_to_compass": {
+        "en": "SSE",
+        "zh": "南偏东"
+      },
+      "bearing_to_from_deg": 337.69,
+      "bearing_to_from_compass": {
+        "en": "NNW",
+        "zh": "北偏西"
+      },
+      "est_straight_walk_min": 66.6
+    },
+    {
+      "from_id": "ginling_college",
+      "from_name_zh": "金陵女子文理学院",
+      "to_id": "xiaguan_riverfront",
+      "to_name_zh": "下关江边",
+      "distance_m": 5061.5,
+      "distance_km": 5.062,
+      "bearing_from_to_deg": 320.13,
+      "bearing_from_to_compass": {
+        "en": "NW",
+        "zh": "西北"
+      },
+      "bearing_to_from_deg": 140.11,
+      "bearing_to_from_compass": {
+        "en": "SE",
+        "zh": "东南"
+      },
+      "est_straight_walk_min": 67.5
+    },
+    {
+      "from_id": "drum_tower_hospital",
+      "from_name_zh": "鼓楼医院",
+      "to_id": "xiaguan_riverfront",
+      "to_name_zh": "下关江边",
+      "distance_m": 5905.6,
+      "distance_km": 5.906,
+      "bearing_from_to_deg": 306.89,
+      "bearing_from_to_compass": {
+        "en": "NW",
+        "zh": "西北"
+      },
+      "bearing_to_from_deg": 126.86,
+      "bearing_to_from_compass": {
+        "en": "SE",
+        "zh": "东南"
+      },
+      "est_straight_walk_min": 78.7
+    },
+    {
+      "from_id": "rabe_house",
+      "from_name_zh": "小粉桥1号拉贝故居",
+      "to_id": "xiaguan_riverfront",
+      "to_name_zh": "下关江边",
+      "distance_m": 6302.0,
+      "distance_km": 6.302,
+      "bearing_from_to_deg": 311.13,
+      "bearing_from_to_compass": {
+        "en": "NW",
+        "zh": "西北"
+      },
+      "bearing_to_from_deg": 131.1,
+      "bearing_to_from_compass": {
+        "en": "SE",
+        "zh": "东南"
+      },
+      "est_straight_walk_min": 84.0
+    },
+    {
+      "from_id": "drum_tower_hospital",
+      "from_name_zh": "鼓楼医院",
+      "to_id": "mufushan_caoxiexia",
+      "to_name_zh": "幕府山/草鞋峡",
+      "distance_m": 6818.3,
+      "distance_km": 6.818,
+      "bearing_from_to_deg": 350.87,
+      "bearing_from_to_compass": {
+        "en": "N",
+        "zh": "正北"
+      },
+      "bearing_to_from_deg": 170.87,
+      "bearing_to_from_compass": {
+        "en": "S",
+        "zh": "正南"
+      },
+      "est_straight_walk_min": 90.9
+    },
+    {
+      "from_id": "ginling_college",
+      "from_name_zh": "金陵女子文理学院",
+      "to_id": "mufushan_caoxiexia",
+      "to_name_zh": "幕府山/草鞋峡",
+      "distance_m": 7083.3,
+      "distance_km": 7.083,
+      "bearing_from_to_deg": 3.21,
+      "bearing_from_to_compass": {
+        "en": "N",
+        "zh": "正北"
+      },
+      "bearing_to_from_deg": 183.21,
+      "bearing_to_from_compass": {
+        "en": "S",
+        "zh": "正南"
+      },
+      "est_straight_walk_min": 94.4
+    },
+    {
+      "from_id": "rabe_house",
+      "from_name_zh": "小粉桥1号拉贝故居",
+      "to_id": "mufushan_caoxiexia",
+      "to_name_zh": "幕府山/草鞋峡",
+      "distance_m": 7415.1,
+      "distance_km": 7.415,
+      "bearing_from_to_deg": 351.43,
+      "bearing_from_to_compass": {
+        "en": "N",
+        "zh": "正北"
+      },
+      "bearing_to_from_deg": 171.42,
+      "bearing_to_from_compass": {
+        "en": "S",
+        "zh": "正南"
+      },
+      "est_straight_walk_min": 98.9
+    },
+    {
+      "from_id": "xinlukou_no5",
+      "from_name_zh": "新路口5号",
+      "to_id": "xiaguan_riverfront",
+      "to_name_zh": "下关江边",
+      "distance_m": 9939.4,
+      "distance_km": 9.939,
+      "bearing_from_to_deg": 328.86,
+      "bearing_from_to_compass": {
+        "en": "NNW",
+        "zh": "北偏西"
+      },
+      "bearing_to_from_deg": 148.83,
+      "bearing_to_from_compass": {
+        "en": "SSE",
+        "zh": "南偏东"
+      },
+      "est_straight_walk_min": 132.5
+    },
+    {
+      "from_id": "xinlukou_no5",
+      "from_name_zh": "新路口5号",
+      "to_id": "mufushan_caoxiexia",
+      "to_name_zh": "幕府山/草鞋峡",
+      "distance_m": 11789.6,
+      "distance_km": 11.79,
+      "bearing_from_to_deg": 352.7,
+      "bearing_from_to_compass": {
+        "en": "N",
+        "zh": "正北"
+      },
+      "bearing_to_from_deg": 172.69,
+      "bearing_to_from_compass": {
+        "en": "S",
+        "zh": "正南"
+      },
+      "est_straight_walk_min": 157.2
+    }
+  ],
+  "full_directed_matrix": {
+    "rabe_house": {
+      "rabe_house": {
+        "distance_m": 0.0,
+        "distance_km": 0.0,
+        "initial_bearing_deg": null,
+        "back_bearing_deg": null,
+        "compass": null,
+        "est_walk_minutes_4p5kmh": 0.0
+      },
+      "drum_tower_hospital": {
+        "distance_m": 600.7,
+        "distance_km": 0.601,
+        "initial_bearing_deg": 357.74,
+        "back_bearing_deg": 177.74,
+        "compass": {
+          "en": "N",
+          "zh": "正北"
+        },
+        "est_walk_minutes_4p5kmh": 8.0
+      },
+      "ginling_college": {
+        "distance_m": 1524.9,
+        "distance_km": 1.525,
+        "initial_bearing_deg": 279.82,
+        "back_bearing_deg": 99.81,
+        "compass": {
+          "en": "W",
+          "zh": "正西"
+        },
+        "est_walk_minutes_4p5kmh": 20.3
+      },
+      "xinlukou_no5": {
+        "distance_m": 4379.5,
+        "distance_km": 4.379,
+        "initial_bearing_deg": 174.84,
+        "back_bearing_deg": 354.84,
+        "compass": {
+          "en": "S",
+          "zh": "正南"
+        },
+        "est_walk_minutes_4p5kmh": 58.4
+      },
+      "xiaguan_riverfront": {
+        "distance_m": 6302.0,
+        "distance_km": 6.302,
+        "initial_bearing_deg": 311.13,
+        "back_bearing_deg": 131.1,
+        "compass": {
+          "en": "NW",
+          "zh": "西北"
+        },
+        "est_walk_minutes_4p5kmh": 84.0
+      },
+      "mufushan_caoxiexia": {
+        "distance_m": 7415.1,
+        "distance_km": 7.415,
+        "initial_bearing_deg": 351.43,
+        "back_bearing_deg": 171.42,
+        "compass": {
+          "en": "N",
+          "zh": "正北"
+        },
+        "est_walk_minutes_4p5kmh": 98.9
+      }
+    },
+    "drum_tower_hospital": {
+      "rabe_house": {
+        "distance_m": 600.7,
+        "distance_km": 0.601,
+        "initial_bearing_deg": 177.74,
+        "back_bearing_deg": 357.74,
+        "compass": {
+          "en": "S",
+          "zh": "正南"
+        },
+        "est_walk_minutes_4p5kmh": 8.0
+      },
+      "drum_tower_hospital": {
+        "distance_m": 0.0,
+        "distance_km": 0.0,
+        "initial_bearing_deg": null,
+        "back_bearing_deg": null,
+        "compass": null,
+        "est_walk_minutes_4p5kmh": 0.0
+      },
+      "ginling_college": {
+        "distance_m": 1517.6,
+        "distance_km": 1.518,
+        "initial_bearing_deg": 257.05,
+        "back_bearing_deg": 77.04,
+        "compass": {
+          "en": "WSW",
+          "zh": "西偏南"
+        },
+        "est_walk_minutes_4p5kmh": 20.2
+      },
+      "xinlukou_no5": {
+        "distance_m": 4979.5,
+        "distance_km": 4.979,
+        "initial_bearing_deg": 175.19,
+        "back_bearing_deg": 355.19,
+        "compass": {
+          "en": "S",
+          "zh": "正南"
+        },
+        "est_walk_minutes_4p5kmh": 66.4
+      },
+      "xiaguan_riverfront": {
+        "distance_m": 5905.6,
+        "distance_km": 5.906,
+        "initial_bearing_deg": 306.89,
+        "back_bearing_deg": 126.86,
+        "compass": {
+          "en": "NW",
+          "zh": "西北"
+        },
+        "est_walk_minutes_4p5kmh": 78.7
+      },
+      "mufushan_caoxiexia": {
+        "distance_m": 6818.3,
+        "distance_km": 6.818,
+        "initial_bearing_deg": 350.87,
+        "back_bearing_deg": 170.87,
+        "compass": {
+          "en": "N",
+          "zh": "正北"
+        },
+        "est_walk_minutes_4p5kmh": 90.9
+      }
+    },
+    "ginling_college": {
+      "rabe_house": {
+        "distance_m": 1524.9,
+        "distance_km": 1.525,
+        "initial_bearing_deg": 99.81,
+        "back_bearing_deg": 279.82,
+        "compass": {
+          "en": "E",
+          "zh": "正东"
+        },
+        "est_walk_minutes_4p5kmh": 20.3
+      },
+      "drum_tower_hospital": {
+        "distance_m": 1517.6,
+        "distance_km": 1.518,
+        "initial_bearing_deg": 77.04,
+        "back_bearing_deg": 257.05,
+        "compass": {
+          "en": "ENE",
+          "zh": "东偏北"
+        },
+        "est_walk_minutes_4p5kmh": 20.2
+      },
+      "ginling_college": {
+        "distance_m": 0.0,
+        "distance_km": 0.0,
+        "initial_bearing_deg": null,
+        "back_bearing_deg": null,
+        "compass": null,
+        "est_walk_minutes_4p5kmh": 0.0
+      },
+      "xinlukou_no5": {
+        "distance_m": 4995.7,
+        "distance_km": 4.996,
+        "initial_bearing_deg": 157.68,
+        "back_bearing_deg": 337.69,
+        "compass": {
+          "en": "SSE",
+          "zh": "南偏东"
+        },
+        "est_walk_minutes_4p5kmh": 66.6
+      },
+      "xiaguan_riverfront": {
+        "distance_m": 5061.5,
+        "distance_km": 5.062,
+        "initial_bearing_deg": 320.13,
+        "back_bearing_deg": 140.11,
+        "compass": {
+          "en": "NW",
+          "zh": "西北"
+        },
+        "est_walk_minutes_4p5kmh": 67.5
+      },
+      "mufushan_caoxiexia": {
+        "distance_m": 7083.3,
+        "distance_km": 7.083,
+        "initial_bearing_deg": 3.21,
+        "back_bearing_deg": 183.21,
+        "compass": {
+          "en": "N",
+          "zh": "正北"
+        },
+        "est_walk_minutes_4p5kmh": 94.4
+      }
+    },
+    "xinlukou_no5": {
+      "rabe_house": {
+        "distance_m": 4379.5,
+        "distance_km": 4.379,
+        "initial_bearing_deg": 354.84,
+        "back_bearing_deg": 174.84,
+        "compass": {
+          "en": "N",
+          "zh": "正北"
+        },
+        "est_walk_minutes_4p5kmh": 58.4
+      },
+      "drum_tower_hospital": {
+        "distance_m": 4979.5,
+        "distance_km": 4.979,
+        "initial_bearing_deg": 355.19,
+        "back_bearing_deg": 175.19,
+        "compass": {
+          "en": "N",
+          "zh": "正北"
+        },
+        "est_walk_minutes_4p5kmh": 66.4
+      },
+      "ginling_college": {
+        "distance_m": 4995.7,
+        "distance_km": 4.996,
+        "initial_bearing_deg": 337.69,
+        "back_bearing_deg": 157.68,
+        "compass": {
+          "en": "NNW",
+          "zh": "北偏西"
+        },
+        "est_walk_minutes_4p5kmh": 66.6
+      },
+      "xinlukou_no5": {
+        "distance_m": 0.0,
+        "distance_km": 0.0,
+        "initial_bearing_deg": null,
+        "back_bearing_deg": null,
+        "compass": null,
+        "est_walk_minutes_4p5kmh": 0.0
+      },
+      "xiaguan_riverfront": {
+        "distance_m": 9939.4,
+        "distance_km": 9.939,
+        "initial_bearing_deg": 328.86,
+        "back_bearing_deg": 148.83,
+        "compass": {
+          "en": "NNW",
+          "zh": "北偏西"
+        },
+        "est_walk_minutes_4p5kmh": 132.5
+      },
+      "mufushan_caoxiexia": {
+        "distance_m": 11789.6,
+        "distance_km": 11.79,
+        "initial_bearing_deg": 352.7,
+        "back_bearing_deg": 172.69,
+        "compass": {
+          "en": "N",
+          "zh": "正北"
+        },
+        "est_walk_minutes_4p5kmh": 157.2
+      }
+    },
+    "xiaguan_riverfront": {
+      "rabe_house": {
+        "distance_m": 6302.0,
+        "distance_km": 6.302,
+        "initial_bearing_deg": 131.1,
+        "back_bearing_deg": 311.13,
+        "compass": {
+          "en": "SE",
+          "zh": "东南"
+        },
+        "est_walk_minutes_4p5kmh": 84.0
+      },
+      "drum_tower_hospital": {
+        "distance_m": 5905.6,
+        "distance_km": 5.906,
+        "initial_bearing_deg": 126.86,
+        "back_bearing_deg": 306.89,
+        "compass": {
+          "en": "SE",
+          "zh": "东南"
+        },
+        "est_walk_minutes_4p5kmh": 78.7
+      },
+      "ginling_college": {
+        "distance_m": 5061.5,
+        "distance_km": 5.062,
+        "initial_bearing_deg": 140.11,
+        "back_bearing_deg": 320.13,
+        "compass": {
+          "en": "SE",
+          "zh": "东南"
+        },
+        "est_walk_minutes_4p5kmh": 67.5
+      },
+      "xinlukou_no5": {
+        "distance_m": 9939.4,
+        "distance_km": 9.939,
+        "initial_bearing_deg": 148.83,
+        "back_bearing_deg": 328.86,
+        "compass": {
+          "en": "SSE",
+          "zh": "南偏东"
+        },
+        "est_walk_minutes_4p5kmh": 132.5
+      },
+      "xiaguan_riverfront": {
+        "distance_m": 0.0,
+        "distance_km": 0.0,
+        "initial_bearing_deg": null,
+        "back_bearing_deg": null,
+        "compass": null,
+        "est_walk_minutes_4p5kmh": 0.0
+      },
+      "mufushan_caoxiexia": {
+        "distance_m": 4839.8,
+        "distance_km": 4.84,
+        "initial_bearing_deg": 48.78,
+        "back_bearing_deg": 228.8,
+        "compass": {
+          "en": "NE",
+          "zh": "东北"
+        },
+        "est_walk_minutes_4p5kmh": 64.5
+      }
+    },
+    "mufushan_caoxiexia": {
+      "rabe_house": {
+        "distance_m": 7415.1,
+        "distance_km": 7.415,
+        "initial_bearing_deg": 171.42,
+        "back_bearing_deg": 351.43,
+        "compass": {
+          "en": "S",
+          "zh": "正南"
+        },
+        "est_walk_minutes_4p5kmh": 98.9
+      },
+      "drum_tower_hospital": {
+        "distance_m": 6818.3,
+        "distance_km": 6.818,
+        "initial_bearing_deg": 170.87,
+        "back_bearing_deg": 350.87,
+        "compass": {
+          "en": "S",
+          "zh": "正南"
+        },
+        "est_walk_minutes_4p5kmh": 90.9
+      },
+      "ginling_college": {
+        "distance_m": 7083.3,
+        "distance_km": 7.083,
+        "initial_bearing_deg": 183.21,
+        "back_bearing_deg": 3.21,
+        "compass": {
+          "en": "S",
+          "zh": "正南"
+        },
+        "est_walk_minutes_4p5kmh": 94.4
+      },
+      "xinlukou_no5": {
+        "distance_m": 11789.6,
+        "distance_km": 11.79,
+        "initial_bearing_deg": 172.69,
+        "back_bearing_deg": 352.7,
+        "compass": {
+          "en": "S",
+          "zh": "正南"
+        },
+        "est_walk_minutes_4p5kmh": 157.2
+      },
+      "xiaguan_riverfront": {
+        "distance_m": 4839.8,
+        "distance_km": 4.84,
+        "initial_bearing_deg": 228.8,
+        "back_bearing_deg": 48.78,
+        "compass": {
+          "en": "SW",
+          "zh": "西南"
+        },
+        "est_walk_minutes_4p5kmh": 64.5
+      },
+      "mufushan_caoxiexia": {
+        "distance_m": 0.0,
+        "distance_km": 0.0,
+        "initial_bearing_deg": null,
+        "back_bearing_deg": null,
+        "compass": null,
+        "est_walk_minutes_4p5kmh": 0.0
+      }
+    }
+  }
+}

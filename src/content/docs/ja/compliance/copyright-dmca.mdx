@@ -1,0 +1,24 @@
+---
+title: 著作権分離・出典台帳とDMCA遵守宣言
+description: パブリックドメイン収録原頁251点と外部所蔵リンク専用78点の厳格分離方針、および全329点視覚資産の出典・SHA-256検証台帳。
+tableOfContents: false
+editUrl: false
+---
+
+import CopyrightLedger from '../../../../components/CopyrightLedger.astro';
+
+## 二層著作権分離アーキテクチャ（DMCA 予防設計）
+
+本オープンアーカイブを GitHub Pages および Zenodo で長期安定運用するため、全 **329 点の視覚史料資産** に対し保守的著作権審査を実施し、物理的に二層分離しています。
+
+1. **リポジトリ収録パブリックドメイン原頁（`251` 点、`github_public_repo_hosting_allowed: true`）**：
+   - `249` 点のパブリックドメイン／CC0 公文書（JACAR 戦前防衛省・外務省資料、国立公文書館 CC0 資料、米国連邦政府 NARA・FRUS・CIA・NSA 資料、著作権法第13条対象の国会議事録、1938年以前公版資料、UNWCC 公開マイクロフィルム）と、`2` 点の CC-BY 明記参照図で構成。
+   - すべて `asset_id` 単位で `public/archives/` に格納し、出典と原本 SHA-256 を明記しています（2.5 MB 超の 7 点のみ原本 SHA-256 を保持した上で長辺 ≤ 2200 px へ最適化）。
+2. **外部所蔵リンク専用レコード（`78` 点、`github_public_repo_hosting_allowed: false`）**：
+   - オランダ王立図書館 **KB Delpher** 新聞全件、**イェール大学神学図書館 NMP 特蔵**、**バージニア大学法学部 PWCT サットン・タヴェナー文書スキャン**、**ノルウェー国立図書館 NB.no（CC BY-NC-ND）**、香港歴史新聞、WHO IRIS・英外務省一部資料を対象。
+   - **画像ファイルは本リポジトリおよび静的ビルド `dist/` に一切含まれません。** すべて構造化メタデータと公式外部リンクのみで提示します。
+3. **ソースコードとメタデータのライセンス**：サイトソースコードは **MIT License**、三言語メタデータ・対訳・科学付録は **CC-BY-4.0** で公開しています。
+
+## 全 329 点 視覚資産の著作権分離・出典台帳
+
+<CopyrightLedger lang="ja" />

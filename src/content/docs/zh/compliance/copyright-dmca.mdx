@@ -1,0 +1,24 @@
+---
+title: 版权分轨、署名总账与 DMCA 合规声明
+description: 明确划分 251 张站内托管公版扫描页与 78 项外部馆藏只链记录，提供全部 329 项视觉资产的完整署名与 SHA-256 核验清单。
+tableOfContents: false
+editUrl: false
+---
+
+import CopyrightLedger from '../../../../components/CopyrightLedger.astro';
+
+## 双轨版权架构（Zero-DMCA 预防机制）
+
+为确保本开源仓库长期稳定运行于 GitHub Pages 与 Zenodo，全部 **329 项视觉档案资产**在数据入库前均已完成保守版权硬化审计，并实行物理隔离：
+
+1. **站内托管公版原页（`251` 张，`github_public_repo_hosting_allowed: true`）**：
+   - 包含 `249` 张公版 / CC0 官方档案（日本战前防卫省/外务省 JACAR 档案、日本国立公文书馆 CC0 档案、美国联邦政府 NARA / FRUS / CIA / NSA 档案、日本国会会议录、1938 年前公版印刷物及 UNWCC 开放微缩胶片）与 `2` 张带完整署名的 CC-BY 参考图。
+   - 全部按 `asset_id` 存放于仓库 `public/archives/` 目录，附完整机构署名与原始 SHA-256 哈希；其中仅 7 张大于 2.5 MB 的超高分辨率原图在保留原始 SHA-256 记录的前提下压缩至长边 ≤ 2200 px 以优化加载体积。
+2. **外部馆藏只链记录（`78` 项，`github_public_repo_hosting_allowed: false`）**：
+   - 涵盖荷兰皇家图书馆 **KB Delpher** 全部历史报纸、耶鲁大学神学院图书馆 **NMP 特藏**、弗吉尼亚大学法学院 **UVa PWCT 萨顿/塔文纳全宗扫描件**、挪威国家图书馆 **NB.no（CC BY-NC-ND）**、香港历史报刊及 WHO IRIS / 英国外交部部分扫描件。
+   - **仓库与构建产物中绝对零原图文件拷贝**，仅以结构化「外部馆藏只链卡片」展示档号、机构署名、许可说明与官方外链，从根源杜绝版权与 DMCA 争议。
+3. **站点代码与三语元数据许可**：代码采用 **MIT License**；三语目录元数据、翻译与科学附录采用 **CC-BY-4.0**。
+
+## 全部 329 项视觉资产分轨与署名总账
+
+<CopyrightLedger lang="zh" />

@@ -1,0 +1,141 @@
+---
+import recordsData from '../data/records_155.json';
+import { withBase } from '../../site.config.mjs';
+
+interface Props {
+  lang: 'zh' | 'en' | 'ja';
+  recordIds: string[];
+}
+
+const { lang, recordIds } = Astro.props;
+const byId = new Map(recordsData.records.map((r) => [r.id, r]));
+const items = recordIds.map((id) => byId.get(id)).filter(Boolean);
+
+const labels = {
+  zh: {
+    callNo: '馆藏档号',
+    repo: '档案机构',
+    official: '访问官方馆藏页 ↗',
+    inCatalog: '在 155 总表中查看 ↗',
+    hostedTag: '公版原页 (站内托管)',
+    extTag: '外部馆藏只链 (零站内镜像)',
+    extBtn: '前往官方馆藏查看原件 ↗',
+    sha: 'SHA-256',
+    guardrail: '红队核验边界',
+  },
+  en: {
+    callNo: 'Call Number',
+    repo: 'Repository',
+    official: 'Official Repository Link ↗',
+    inCatalog: 'View in 155 Catalog ↗',
+    hostedTag: 'Public Domain Scan (Hosted)',
+    extTag: 'External Archive Record (Link-Only)',
+    extBtn: 'Inspect Original at Official Archive ↗',
+    sha: 'SHA-256',
+    guardrail: 'Verification Boundary',
+  },
+  ja: {
+    callNo: '請求番号',
+    repo: '所蔵機関',
+    official: '公式アーカイブ頁 ↗',
+    inCatalog: '155件総覧で確認 ↗',
+    hostedTag: 'パブリックドメイン原頁',
+    extTag: '外部所蔵リンク専用（複製なし）',
+    extBtn: '公式アーカイブで原件を確認 ↗',
+    sha: 'SHA-256',
+    guardrail: '検証上の留保・境界',
+  },
+}[lang];
+---
+
+<div class="not-content arch-wb arch-record-list" style="margin: 1.25rem 0 1.75rem;">
+  {items.map((r) => (
+    <details class="arch-record-card" open>
+      <summary class="arch-record-summary">
+        <div class="arch-record-top">
+          <span class="arch-record-id">{r.id}</span>
+          <span class="arch-record-date">{r.date_iso}</span>
+          <span class={`arch-badge arch-badge-${r.tier_code}`}>{r.tier_label[lang]}</span>
+          {r.hosted_scan_count > 0 && (
+            <span class="arch-badge arch-badge-hosted">{r.hosted_scan_count} PD</span>
+          )}
+          {r.external_link_count > 0 && (
+            <span class="arch-badge arch-badge-external">{r.external_link_count} EXT</span>
+          )}
+        </div>
+        <div class="arch-record-title">{r.title[lang]}</div>
+        <div class="arch-record-submeta">
+          <span><strong>{labels.repo}:</strong> {r.repo_label[lang]}</span>
+          <span><strong>{labels.callNo}:</strong> <code>{r.call_number}</code></span>
+        </div>
+      </summary>
+      <div class="arch-record-body">
+        <p style="margin: 0; font-size: 0.88rem; line-height: 1.65;">{r.summary[lang]}</p>
+        {r.verbatim_quote && (
+          <div class="arch-quote-box">{r.verbatim_quote}</div>
+        )}
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; font-size:0.8rem;">
+          {r.source_url && (
+            <a class="arch-btn" href={r.source_url} target="_blank" rel="noopener noreferrer">
+              {labels.official}
+            </a>
+          )}
+          <a class="arch-btn" href={withBase(`/${lang}/catalog/#${r.id}`)}>
+            {labels.inCatalog}
+          </a>
+        </div>
+        {r.assets.length > 0 && (
+          <div class="arch-media-grid">
+            {r.assets.slice(0, 4).map((a) =>
+              a.hosting_allowed ? (
+                <div class="arch-scan-card">
+                  <div class="arch-scan-thumb-wrap">
+                    <a href={withBase(a.local_file)} target="_blank" rel="noopener noreferrer" style="width:100%;height:100%;display:block;">
+                      <img
+                        class="arch-scan-thumb"
+                        src={withBase(a.local_file)}
+                        alt={`${r.id} ${a.asset_id}`}
+                        loading="lazy"
+                      />
+                    </a>
+                  </div>
+                  <div class="arch-scan-meta">
+                    <div class="arch-scan-id">
+                      <span>{a.asset_id}</span>
+                      <span class="arch-badge arch-badge-hosted" style="font-size:0.64rem;">{labels.hostedTag}</span>
+                    </div>
+                    <div>{a.attribution_text}</div>
+                    <div class="arch-sha">{labels.sha}: {a.original_sha256.slice(0, 20)}…</div>
+                  </div>
+                </div>
+              ) : (
+                <div class="arch-external-card">
+                  <div>
+                    <div class="arch-external-header">
+                      <strong style="font-family:var(--arch-font-mono);font-size:0.8rem;">{a.asset_id}</strong>
+                      <span class="arch-external-tag">{labels.extTag}</span>
+                    </div>
+                    <p style="margin:0.45rem 0 0.35rem;font-size:0.78rem;line-height:1.45;color:var(--arch-ink);">
+                      {a.attribution_text}
+                    </p>
+                    <p style="margin:0;font-size:0.73rem;line-height:1.4;color:var(--arch-ink-muted);">
+                      {a.copyright_basis[lang]}
+                    </p>
+                  </div>
+                  <a
+                    class="arch-external-link"
+                    href={a.source_page_url || a.direct_source_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {labels.extBtn}
+                  </a>
+                </div>
+              )
+            )}
+          </div>
+        )}
+      </div>
+    </details>
+  ))}
+</div>

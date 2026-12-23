@@ -1,0 +1,1858 @@
+{
+  "metadata": {
+    "project": "1937 南京刑侦拼图 · 物理时空太阳星历校验库",
+    "location": {
+      "name_zh": "南京市区基准点",
+      "name_en": "Nanjing Reference Point",
+      "lat": 32.0603,
+      "lon": 118.7969,
+      "tz_offset_hours": 8.0,
+      "tz_label": "UTC+8 (Chungyuan Standard Time / 东八区中原标准时间)"
+    },
+    "local_mean_solar_time_offset_vs_utc8_min": -4.812,
+    "date_range": "1937-12-13 to 1937-12-18",
+    "hourly_range_utc8": "07:00 to 17:00",
+    "algorithm": "Jean Meeus / NOAA Solar Position Algorithm (with historical Delta-T=+24.0s and Saemundsson Eq. 16.4 continuous atmospheric refraction)",
+    "expected_accuracy_deg": "< 0.02° for altitude >= 5° (< 0.05° overall)",
+    "refraction_note": "Standard atmosphere (1013.25 hPa, 10°C). Nanjing Dec 1937 winter temperatures (~2-8°C) alter refraction by <0.005° above 5° altitude.",
+    "generated_at_utc": "2026-12-22T15:41:10Z"
+  },
+  "forensic_physical_bounds_dec13_to_18": {
+    "max_possible_solar_altitude_deg": 34.841,
+    "min_possible_shadow_to_height_ratio": 1.4366,
+    "sun_azimuth_range_deg": [
+      117.0,
+      242.96
+    ],
+    "shadow_azimuth_valid_arc_deg": {
+      "morning_start_wnw": 297.0,
+      "noon_due_north": 0.0,
+      "evening_end_ene": 62.96,
+      "forbidden_shadow_zone_deg": "63° to 297° (shadows in Nanjing Dec 1937 NEVER point southward)"
+    },
+    "falsification_rule": "Any photograph claimed to be shot outdoors on level ground in Nanjing during Dec 13–18, 1937 MUST exhibit a cast shadow-to-height ratio >= 1.437 (i.e. shadow >= 1.44x object height) and a shadow pointing within the northern arc (297° -> 360°/0° -> 63°). Shorter shadows (ratio < 1.43) or southward shadows are physically impossible."
+  },
+  "days": [
+    {
+      "date": "1937-12-13",
+      "daily_events_utc8": {
+        "sunrise": "06:56:18",
+        "sunrise_azimuth_deg": 117.0024,
+        "solar_noon": "11:58:36",
+        "solar_noon_altitude_deg": 34.841,
+        "solar_noon_min_shadow_1m_m": 1.4366,
+        "sunset": "17:01:15",
+        "sunset_azimuth_deg": 242.9613,
+        "daylight_duration_hours": 10.0825,
+        "reliable_shadow_window_alt_ge_5deg": {
+          "start": "07:26:54",
+          "end": "16:30:39"
+        }
+      },
+      "hourly_table_07_to_17": [
+        {
+          "date": "1937-12-13",
+          "local_time_utc8": "07:00:00",
+          "utc_time": "1937-12-12T23:00:00Z",
+          "julian_day": 2428880.458333,
+          "solar_declination_deg": -23.1081,
+          "equation_of_time_min": 6.079,
+          "true_solar_time": "07:01:16",
+          "hour_angle_deg": -74.6833,
+          "geometric_altitude_deg": -0.1386,
+          "atmospheric_refraction_deg": 0.5037,
+          "solar_altitude_deg": 0.3651,
+          "solar_azimuth_deg": 117.4891,
+          "sun_direction": {
+            "en": "ESE",
+            "zh": "东偏南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 156.9436,
+          "shadow_azimuth_deg": 297.4891,
+          "shadow_direction": {
+            "en": "WNW",
+            "zh": "西偏北"
+          },
+          "shadow_analysis_grade": "grazing_low_angle_caution"
+        },
+        {
+          "date": "1937-12-13",
+          "local_time_utc8": "08:00:00",
+          "utc_time": "1937-12-13T00:00:00Z",
+          "julian_day": 2428880.5,
+          "solar_declination_deg": -23.1111,
+          "equation_of_time_min": 6.06,
+          "true_solar_time": "08:01:15",
+          "hour_angle_deg": -59.6881,
+          "geometric_altitude_deg": 10.6643,
+          "atmospheric_refraction_deg": 0.085,
+          "solar_altitude_deg": 10.7493,
+          "solar_azimuth_deg": 126.1026,
+          "sun_direction": {
+            "en": "SE",
+            "zh": "东南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 5.2675,
+          "shadow_azimuth_deg": 306.1026,
+          "shadow_direction": {
+            "en": "NW",
+            "zh": "西北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-13",
+          "local_time_utc8": "09:00:00",
+          "utc_time": "1937-12-13T01:00:00Z",
+          "julian_day": 2428880.541667,
+          "solar_declination_deg": -23.1141,
+          "equation_of_time_min": 6.04,
+          "true_solar_time": "09:01:14",
+          "hour_angle_deg": -44.693,
+          "geometric_altitude_deg": 20.2262,
+          "atmospheric_refraction_deg": 0.0452,
+          "solar_altitude_deg": 20.2714,
+          "solar_azimuth_deg": 136.4206,
+          "sun_direction": {
+            "en": "SE",
+            "zh": "东南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 2.7075,
+          "shadow_azimuth_deg": 316.4206,
+          "shadow_direction": {
+            "en": "NW",
+            "zh": "西北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-13",
+          "local_time_utc8": "10:00:00",
+          "utc_time": "1937-12-13T02:00:00Z",
+          "julian_day": 2428880.583333,
+          "solar_declination_deg": -23.1171,
+          "equation_of_time_min": 6.021,
+          "true_solar_time": "10:01:12",
+          "hour_angle_deg": -29.6979,
+          "geometric_altitude_deg": 27.9472,
+          "atmospheric_refraction_deg": 0.0317,
+          "solar_altitude_deg": 27.9789,
+          "solar_azimuth_deg": 148.9491,
+          "sun_direction": {
+            "en": "SSE",
+            "zh": "南偏东"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.8824,
+          "shadow_azimuth_deg": 328.9491,
+          "shadow_direction": {
+            "en": "NNW",
+            "zh": "北偏西"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-13",
+          "local_time_utc8": "11:00:00",
+          "utc_time": "1937-12-13T03:00:00Z",
+          "julian_day": 2428880.625,
+          "solar_declination_deg": -23.12,
+          "equation_of_time_min": 6.001,
+          "true_solar_time": "11:01:11",
+          "hour_angle_deg": -14.7028,
+          "geometric_altitude_deg": 33.057,
+          "atmospheric_refraction_deg": 0.0259,
+          "solar_altitude_deg": 33.0829,
+          "solar_azimuth_deg": 163.8291,
+          "sun_direction": {
+            "en": "SSE",
+            "zh": "南偏东"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.535,
+          "shadow_azimuth_deg": 343.8291,
+          "shadow_direction": {
+            "en": "NNW",
+            "zh": "北偏西"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-13",
+          "local_time_utc8": "12:00:00",
+          "utc_time": "1937-12-13T04:00:00Z",
+          "julian_day": 2428880.666667,
+          "solar_declination_deg": -23.123,
+          "equation_of_time_min": 5.982,
+          "true_solar_time": "12:01:10",
+          "hour_angle_deg": 0.2923,
+          "geometric_altitude_deg": 34.816,
+          "atmospheric_refraction_deg": 0.0242,
+          "solar_altitude_deg": 34.8402,
+          "solar_azimuth_deg": 180.3274,
+          "sun_direction": {
+            "en": "S",
+            "zh": "正南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.4367,
+          "shadow_azimuth_deg": 0.3274,
+          "shadow_direction": {
+            "en": "N",
+            "zh": "正北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-13",
+          "local_time_utc8": "13:00:00",
+          "utc_time": "1937-12-13T05:00:00Z",
+          "julian_day": 2428880.708333,
+          "solar_declination_deg": -23.1259,
+          "equation_of_time_min": 5.962,
+          "true_solar_time": "13:01:09",
+          "hour_angle_deg": 15.2874,
+          "geometric_altitude_deg": 32.9108,
+          "atmospheric_refraction_deg": 0.026,
+          "solar_altitude_deg": 32.9368,
+          "solar_azimuth_deg": 196.7876,
+          "sun_direction": {
+            "en": "SSW",
+            "zh": "南偏西"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.5436,
+          "shadow_azimuth_deg": 16.7876,
+          "shadow_direction": {
+            "en": "NNE",
+            "zh": "北偏东"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-13",
+          "local_time_utc8": "14:00:00",
+          "utc_time": "1937-12-13T06:00:00Z",
+          "julian_day": 2428880.75,
+          "solar_declination_deg": -23.1289,
+          "equation_of_time_min": 5.942,
+          "true_solar_time": "14:01:08",
+          "hour_angle_deg": 30.2825,
+          "geometric_altitude_deg": 27.6794,
+          "atmospheric_refraction_deg": 0.032,
+          "solar_altitude_deg": 27.7114,
+          "solar_azimuth_deg": 211.5781,
+          "sun_direction": {
+            "en": "SSW",
+            "zh": "南偏西"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.9038,
+          "shadow_azimuth_deg": 31.5781,
+          "shadow_direction": {
+            "en": "NNE",
+            "zh": "北偏东"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-13",
+          "local_time_utc8": "15:00:00",
+          "utc_time": "1937-12-13T07:00:00Z",
+          "julian_day": 2428880.791667,
+          "solar_declination_deg": -23.1318,
+          "equation_of_time_min": 5.923,
+          "true_solar_time": "15:01:07",
+          "hour_angle_deg": 45.2776,
+          "geometric_altitude_deg": 19.8697,
+          "atmospheric_refraction_deg": 0.046,
+          "solar_altitude_deg": 19.9158,
+          "solar_azimuth_deg": 224.0082,
+          "sun_direction": {
+            "en": "SW",
+            "zh": "西南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 2.7601,
+          "shadow_azimuth_deg": 44.0082,
+          "shadow_direction": {
+            "en": "NE",
+            "zh": "东北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-13",
+          "local_time_utc8": "16:00:00",
+          "utc_time": "1937-12-13T08:00:00Z",
+          "julian_day": 2428880.833333,
+          "solar_declination_deg": -23.1347,
+          "equation_of_time_min": 5.903,
+          "true_solar_time": "16:01:05",
+          "hour_angle_deg": 60.2727,
+          "geometric_altitude_deg": 10.2475,
+          "atmospheric_refraction_deg": 0.0882,
+          "solar_altitude_deg": 10.3356,
+          "solar_azimuth_deg": 234.2434,
+          "sun_direction": {
+            "en": "SW",
+            "zh": "西南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 5.4833,
+          "shadow_azimuth_deg": 54.2434,
+          "shadow_direction": {
+            "en": "NE",
+            "zh": "东北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-13",
+          "local_time_utc8": "17:00:00",
+          "utc_time": "1937-12-13T09:00:00Z",
+          "julian_day": 2428880.875,
+          "solar_declination_deg": -23.1376,
+          "equation_of_time_min": 5.884,
+          "true_solar_time": "17:01:04",
+          "hour_angle_deg": 75.2678,
+          "geometric_altitude_deg": -0.5956,
+          "atmospheric_refraction_deg": 0.5776,
+          "solar_altitude_deg": -0.018,
+          "solar_azimuth_deg": 242.7956,
+          "sun_direction": {
+            "en": "WSW",
+            "zh": "西偏南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": null,
+          "shadow_azimuth_deg": null,
+          "shadow_direction": null,
+          "shadow_analysis_grade": "horizon_partial_disk_no_crisp_shadow"
+        }
+      ]
+    },
+    {
+      "date": "1937-12-14",
+      "daily_events_utc8": {
+        "sunrise": "06:56:59",
+        "sunrise_azimuth_deg": 117.086,
+        "solar_noon": "11:59:00",
+        "solar_noon_altitude_deg": 34.7741,
+        "solar_noon_min_shadow_1m_m": 1.4402,
+        "sunset": "17:01:32",
+        "sunset_azimuth_deg": 242.8816,
+        "daylight_duration_hours": 10.0758,
+        "reliable_shadow_window_alt_ge_5deg": {
+          "start": "07:27:36",
+          "end": "16:30:54"
+        }
+      },
+      "hourly_table_07_to_17": [
+        {
+          "date": "1937-12-14",
+          "local_time_utc8": "07:00:00",
+          "utc_time": "1937-12-13T23:00:00Z",
+          "julian_day": 2428881.458333,
+          "solar_declination_deg": -23.1766,
+          "equation_of_time_min": 5.608,
+          "true_solar_time": "07:00:48",
+          "hour_angle_deg": -74.8012,
+          "geometric_altitude_deg": -0.2667,
+          "atmospheric_refraction_deg": 0.5235,
+          "solar_altitude_deg": 0.2568,
+          "solar_azimuth_deg": 117.4827,
+          "sun_direction": {
+            "en": "ESE",
+            "zh": "东偏南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 223.0976,
+          "shadow_azimuth_deg": 297.4827,
+          "shadow_direction": {
+            "en": "WNW",
+            "zh": "西偏北"
+          },
+          "shadow_analysis_grade": "grazing_low_angle_caution"
+        },
+        {
+          "date": "1937-12-14",
+          "local_time_utc8": "08:00:00",
+          "utc_time": "1937-12-14T00:00:00Z",
+          "julian_day": 2428881.5,
+          "solar_declination_deg": -23.1793,
+          "equation_of_time_min": 5.588,
+          "true_solar_time": "08:00:47",
+          "hour_angle_deg": -59.8061,
+          "geometric_altitude_deg": 10.538,
+          "atmospheric_refraction_deg": 0.0859,
+          "solar_altitude_deg": 10.6239,
+          "solar_azimuth_deg": 126.0807,
+          "sun_direction": {
+            "en": "SE",
+            "zh": "东南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 5.3311,
+          "shadow_azimuth_deg": 306.0807,
+          "shadow_direction": {
+            "en": "NW",
+            "zh": "西北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-14",
+          "local_time_utc8": "09:00:00",
+          "utc_time": "1937-12-14T01:00:00Z",
+          "julian_day": 2428881.541667,
+          "solar_declination_deg": -23.182,
+          "equation_of_time_min": 5.568,
+          "true_solar_time": "09:00:45",
+          "hour_angle_deg": -44.811,
+          "geometric_altitude_deg": 20.1048,
+          "atmospheric_refraction_deg": 0.0455,
+          "solar_altitude_deg": 20.1503,
+          "solar_azimuth_deg": 136.3773,
+          "sun_direction": {
+            "en": "SE",
+            "zh": "东南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 2.7252,
+          "shadow_azimuth_deg": 316.3773,
+          "shadow_direction": {
+            "en": "NW",
+            "zh": "西北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-14",
+          "local_time_utc8": "10:00:00",
+          "utc_time": "1937-12-14T02:00:00Z",
+          "julian_day": 2428881.583333,
+          "solar_declination_deg": -23.1847,
+          "equation_of_time_min": 5.548,
+          "true_solar_time": "10:00:44",
+          "hour_angle_deg": -29.816,
+          "geometric_altitude_deg": 27.8361,
+          "atmospheric_refraction_deg": 0.0318,
+          "solar_altitude_deg": 27.8679,
+          "solar_azimuth_deg": 148.8775,
+          "sun_direction": {
+            "en": "SSE",
+            "zh": "南偏东"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.8912,
+          "shadow_azimuth_deg": 328.8775,
+          "shadow_direction": {
+            "en": "NNW",
+            "zh": "北偏西"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-14",
+          "local_time_utc8": "11:00:00",
+          "utc_time": "1937-12-14T03:00:00Z",
+          "julian_day": 2428881.625,
+          "solar_declination_deg": -23.1873,
+          "equation_of_time_min": 5.529,
+          "true_solar_time": "11:00:43",
+          "hour_angle_deg": -14.8209,
+          "geometric_altitude_deg": 32.964,
+          "atmospheric_refraction_deg": 0.026,
+          "solar_altitude_deg": 32.99,
+          "solar_azimuth_deg": 163.7247,
+          "sun_direction": {
+            "en": "SSE",
+            "zh": "南偏东"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.5405,
+          "shadow_azimuth_deg": 343.7247,
+          "shadow_direction": {
+            "en": "NNW",
+            "zh": "北偏西"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-14",
+          "local_time_utc8": "12:00:00",
+          "utc_time": "1937-12-14T04:00:00Z",
+          "julian_day": 2428881.666667,
+          "solar_declination_deg": -23.19,
+          "equation_of_time_min": 5.509,
+          "true_solar_time": "12:00:42",
+          "hour_angle_deg": 0.1741,
+          "geometric_altitude_deg": 34.7495,
+          "atmospheric_refraction_deg": 0.0243,
+          "solar_altitude_deg": 34.7738,
+          "solar_azimuth_deg": 180.1948,
+          "sun_direction": {
+            "en": "S",
+            "zh": "正南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.4402,
+          "shadow_azimuth_deg": 0.1948,
+          "shadow_direction": {
+            "en": "N",
+            "zh": "正北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-14",
+          "local_time_utc8": "13:00:00",
+          "utc_time": "1937-12-14T05:00:00Z",
+          "julian_day": 2428881.708333,
+          "solar_declination_deg": -23.1926,
+          "equation_of_time_min": 5.489,
+          "true_solar_time": "13:00:41",
+          "hour_angle_deg": 15.1692,
+          "geometric_altitude_deg": 32.8754,
+          "atmospheric_refraction_deg": 0.0261,
+          "solar_altitude_deg": 32.9014,
+          "solar_azimuth_deg": 196.6418,
+          "sun_direction": {
+            "en": "SSW",
+            "zh": "南偏西"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.5457,
+          "shadow_azimuth_deg": 16.6418,
+          "shadow_direction": {
+            "en": "NNE",
+            "zh": "北偏东"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-14",
+          "local_time_utc8": "14:00:00",
+          "utc_time": "1937-12-14T06:00:00Z",
+          "julian_day": 2428881.75,
+          "solar_declination_deg": -23.1952,
+          "equation_of_time_min": 5.469,
+          "true_solar_time": "14:00:39",
+          "hour_angle_deg": 30.1642,
+          "geometric_altitude_deg": 27.6736,
+          "atmospheric_refraction_deg": 0.032,
+          "solar_altitude_deg": 27.7057,
+          "solar_azimuth_deg": 211.4344,
+          "sun_direction": {
+            "en": "SSW",
+            "zh": "南偏西"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.9043,
+          "shadow_azimuth_deg": 31.4344,
+          "shadow_direction": {
+            "en": "NNE",
+            "zh": "北偏东"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-14",
+          "local_time_utc8": "15:00:00",
+          "utc_time": "1937-12-14T07:00:00Z",
+          "julian_day": 2428881.791667,
+          "solar_declination_deg": -23.1978,
+          "equation_of_time_min": 5.449,
+          "true_solar_time": "15:00:38",
+          "hour_angle_deg": 45.1593,
+          "geometric_altitude_deg": 19.8886,
+          "atmospheric_refraction_deg": 0.046,
+          "solar_altitude_deg": 19.9346,
+          "solar_azimuth_deg": 223.8744,
+          "sun_direction": {
+            "en": "SW",
+            "zh": "西南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 2.7573,
+          "shadow_azimuth_deg": 43.8744,
+          "shadow_direction": {
+            "en": "NE",
+            "zh": "东北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-14",
+          "local_time_utc8": "16:00:00",
+          "utc_time": "1937-12-14T08:00:00Z",
+          "julian_day": 2428881.833333,
+          "solar_declination_deg": -23.2004,
+          "equation_of_time_min": 5.43,
+          "true_solar_time": "16:00:37",
+          "hour_angle_deg": 60.1543,
+          "geometric_altitude_deg": 10.2852,
+          "atmospheric_refraction_deg": 0.0879,
+          "solar_altitude_deg": 10.3731,
+          "solar_azimuth_deg": 234.12,
+          "sun_direction": {
+            "en": "SW",
+            "zh": "西南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 5.463,
+          "shadow_azimuth_deg": 54.12,
+          "shadow_direction": {
+            "en": "NE",
+            "zh": "东北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-14",
+          "local_time_utc8": "17:00:00",
+          "utc_time": "1937-12-14T09:00:00Z",
+          "julian_day": 2428881.875,
+          "solar_declination_deg": -23.2029,
+          "equation_of_time_min": 5.41,
+          "true_solar_time": "17:00:36",
+          "hour_angle_deg": 75.1493,
+          "geometric_altitude_deg": -0.5438,
+          "atmospheric_refraction_deg": 0.5688,
+          "solar_altitude_deg": 0.025,
+          "solar_azimuth_deg": 242.6796,
+          "sun_direction": {
+            "en": "WSW",
+            "zh": "西偏南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 2288.1372,
+          "shadow_azimuth_deg": 62.6796,
+          "shadow_direction": {
+            "en": "ENE",
+            "zh": "东偏北"
+          },
+          "shadow_analysis_grade": "grazing_low_angle_caution"
+        }
+      ]
+    },
+    {
+      "date": "1937-12-15",
+      "daily_events_utc8": {
+        "sunrise": "06:57:39",
+        "sunrise_azimuth_deg": 117.1602,
+        "solar_noon": "11:59:26",
+        "solar_noon_altitude_deg": 34.7148,
+        "solar_noon_min_shadow_1m_m": 1.4434,
+        "sunset": "17:01:50",
+        "sunset_azimuth_deg": 242.8114,
+        "daylight_duration_hours": 10.0698,
+        "reliable_shadow_window_alt_ge_5deg": {
+          "start": "07:28:17",
+          "end": "16:31:11"
+        }
+      },
+      "hourly_table_07_to_17": [
+        {
+          "date": "1937-12-15",
+          "local_time_utc8": "07:00:00",
+          "utc_time": "1937-12-14T23:00:00Z",
+          "julian_day": 2428882.458333,
+          "solar_declination_deg": -23.2375,
+          "equation_of_time_min": 5.131,
+          "true_solar_time": "07:00:19",
+          "hour_angle_deg": -74.9203,
+          "geometric_altitude_deg": -0.3913,
+          "atmospheric_refraction_deg": 0.5436,
+          "solar_altitude_deg": 0.1522,
+          "solar_azimuth_deg": 117.4695,
+          "sun_direction": {
+            "en": "ESE",
+            "zh": "东偏南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 376.3634,
+          "shadow_azimuth_deg": 297.4695,
+          "shadow_direction": {
+            "en": "WNW",
+            "zh": "西偏北"
+          },
+          "shadow_analysis_grade": "grazing_low_angle_caution"
+        },
+        {
+          "date": "1937-12-15",
+          "local_time_utc8": "08:00:00",
+          "utc_time": "1937-12-15T00:00:00Z",
+          "julian_day": 2428882.5,
+          "solar_declination_deg": -23.2399,
+          "equation_of_time_min": 5.111,
+          "true_solar_time": "08:00:18",
+          "hour_angle_deg": -59.9253,
+          "geometric_altitude_deg": 10.416,
+          "atmospheric_refraction_deg": 0.0868,
+          "solar_altitude_deg": 10.5028,
+          "solar_azimuth_deg": 126.0523,
+          "sun_direction": {
+            "en": "SE",
+            "zh": "东南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 5.394,
+          "shadow_azimuth_deg": 306.0523,
+          "shadow_direction": {
+            "en": "NW",
+            "zh": "西北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-15",
+          "local_time_utc8": "09:00:00",
+          "utc_time": "1937-12-15T01:00:00Z",
+          "julian_day": 2428882.541667,
+          "solar_declination_deg": -23.2422,
+          "equation_of_time_min": 5.091,
+          "true_solar_time": "09:00:17",
+          "hour_angle_deg": -44.9303,
+          "geometric_altitude_deg": 19.9886,
+          "atmospheric_refraction_deg": 0.0457,
+          "solar_altitude_deg": 20.0344,
+          "solar_azimuth_deg": 136.3281,
+          "sun_direction": {
+            "en": "SE",
+            "zh": "东南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 2.7424,
+          "shadow_azimuth_deg": 316.3281,
+          "shadow_direction": {
+            "en": "NW",
+            "zh": "西北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-15",
+          "local_time_utc8": "10:00:00",
+          "utc_time": "1937-12-15T02:00:00Z",
+          "julian_day": 2428882.583333,
+          "solar_declination_deg": -23.2446,
+          "equation_of_time_min": 5.071,
+          "true_solar_time": "10:00:16",
+          "hour_angle_deg": -29.9353,
+          "geometric_altitude_deg": 27.7311,
+          "atmospheric_refraction_deg": 0.0319,
+          "solar_altitude_deg": 27.7631,
+          "solar_azimuth_deg": 148.8009,
+          "sun_direction": {
+            "en": "SSE",
+            "zh": "南偏东"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.8996,
+          "shadow_azimuth_deg": 328.8009,
+          "shadow_direction": {
+            "en": "NNW",
+            "zh": "北偏西"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-15",
+          "local_time_utc8": "11:00:00",
+          "utc_time": "1937-12-15T03:00:00Z",
+          "julian_day": 2428882.625,
+          "solar_declination_deg": -23.2469,
+          "equation_of_time_min": 5.051,
+          "true_solar_time": "11:00:14",
+          "hour_angle_deg": -14.9403,
+          "geometric_altitude_deg": 32.8781,
+          "atmospheric_refraction_deg": 0.0261,
+          "solar_altitude_deg": 32.9041,
+          "solar_azimuth_deg": 163.6169,
+          "sun_direction": {
+            "en": "SSE",
+            "zh": "南偏东"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.5455,
+          "shadow_azimuth_deg": 343.6169,
+          "shadow_direction": {
+            "en": "NNW",
+            "zh": "北偏西"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-15",
+          "local_time_utc8": "12:00:00",
+          "utc_time": "1937-12-15T04:00:00Z",
+          "julian_day": 2428882.666667,
+          "solar_declination_deg": -23.2492,
+          "equation_of_time_min": 5.031,
+          "true_solar_time": "12:00:13",
+          "hour_angle_deg": 0.0547,
+          "geometric_altitude_deg": 34.6905,
+          "atmospheric_refraction_deg": 0.0244,
+          "solar_altitude_deg": 34.7148,
+          "solar_azimuth_deg": 180.0611,
+          "sun_direction": {
+            "en": "S",
+            "zh": "正南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.4434,
+          "shadow_azimuth_deg": 0.0611,
+          "shadow_direction": {
+            "en": "N",
+            "zh": "正北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-15",
+          "local_time_utc8": "13:00:00",
+          "utc_time": "1937-12-15T05:00:00Z",
+          "julian_day": 2428882.708333,
+          "solar_declination_deg": -23.2515,
+          "equation_of_time_min": 5.011,
+          "true_solar_time": "13:00:12",
+          "hour_angle_deg": 15.0497,
+          "geometric_altitude_deg": 32.8474,
+          "atmospheric_refraction_deg": 0.0261,
+          "solar_altitude_deg": 32.8734,
+          "solar_azimuth_deg": 196.4973,
+          "sun_direction": {
+            "en": "SSW",
+            "zh": "南偏西"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.5473,
+          "shadow_azimuth_deg": 16.4973,
+          "shadow_direction": {
+            "en": "NNE",
+            "zh": "北偏东"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-15",
+          "local_time_utc8": "14:00:00",
+          "utc_time": "1937-12-15T06:00:00Z",
+          "julian_day": 2428882.75,
+          "solar_declination_deg": -23.2538,
+          "equation_of_time_min": 4.991,
+          "true_solar_time": "14:00:11",
+          "hour_angle_deg": 30.0447,
+          "geometric_altitude_deg": 27.6749,
+          "atmospheric_refraction_deg": 0.032,
+          "solar_altitude_deg": 27.707,
+          "solar_azimuth_deg": 211.2939,
+          "sun_direction": {
+            "en": "SSW",
+            "zh": "南偏西"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.9042,
+          "shadow_azimuth_deg": 31.2939,
+          "shadow_direction": {
+            "en": "NNE",
+            "zh": "北偏东"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-15",
+          "local_time_utc8": "15:00:00",
+          "utc_time": "1937-12-15T07:00:00Z",
+          "julian_day": 2428882.791667,
+          "solar_declination_deg": -23.2561,
+          "equation_of_time_min": 4.971,
+          "true_solar_time": "15:00:10",
+          "hour_angle_deg": 45.0397,
+          "geometric_altitude_deg": 19.9139,
+          "atmospheric_refraction_deg": 0.0459,
+          "solar_altitude_deg": 19.9598,
+          "solar_azimuth_deg": 223.7449,
+          "sun_direction": {
+            "en": "SW",
+            "zh": "西南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 2.7535,
+          "shadow_azimuth_deg": 43.7449,
+          "shadow_direction": {
+            "en": "NE",
+            "zh": "东北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-15",
+          "local_time_utc8": "16:00:00",
+          "utc_time": "1937-12-15T08:00:00Z",
+          "julian_day": 2428882.833333,
+          "solar_declination_deg": -23.2583,
+          "equation_of_time_min": 4.951,
+          "true_solar_time": "16:00:08",
+          "hour_angle_deg": 60.0347,
+          "geometric_altitude_deg": 10.3287,
+          "atmospheric_refraction_deg": 0.0875,
+          "solar_altitude_deg": 10.4162,
+          "solar_azimuth_deg": 234.0018,
+          "sun_direction": {
+            "en": "SW",
+            "zh": "西南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 5.4399,
+          "shadow_azimuth_deg": 54.0018,
+          "shadow_direction": {
+            "en": "NE",
+            "zh": "东北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-15",
+          "local_time_utc8": "17:00:00",
+          "utc_time": "1937-12-15T09:00:00Z",
+          "julian_day": 2428882.875,
+          "solar_declination_deg": -23.2606,
+          "equation_of_time_min": 4.931,
+          "true_solar_time": "17:00:07",
+          "hour_angle_deg": 75.0297,
+          "geometric_altitude_deg": -0.4868,
+          "atmospheric_refraction_deg": 0.5593,
+          "solar_altitude_deg": 0.0725,
+          "solar_azimuth_deg": 242.5693,
+          "sun_direction": {
+            "en": "WSW",
+            "zh": "西偏南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 790.7111,
+          "shadow_azimuth_deg": 62.5693,
+          "shadow_direction": {
+            "en": "ENE",
+            "zh": "东偏北"
+          },
+          "shadow_analysis_grade": "grazing_low_angle_caution"
+        }
+      ]
+    },
+    {
+      "date": "1937-12-16",
+      "daily_events_utc8": {
+        "sunrise": "06:58:17",
+        "sunrise_azimuth_deg": 117.2251,
+        "solar_noon": "11:59:47",
+        "solar_noon_altitude_deg": 34.6633,
+        "solar_noon_min_shadow_1m_m": 1.4462,
+        "sunset": "17:02:10",
+        "sunset_azimuth_deg": 242.7505,
+        "daylight_duration_hours": 10.0646,
+        "reliable_shadow_window_alt_ge_5deg": {
+          "start": "07:28:57",
+          "end": "16:31:30"
+        }
+      },
+      "hourly_table_07_to_17": [
+        {
+          "date": "1937-12-16",
+          "local_time_utc8": "07:00:00",
+          "utc_time": "1937-12-15T23:00:00Z",
+          "julian_day": 2428883.458333,
+          "solar_declination_deg": -23.2906,
+          "equation_of_time_min": 4.65,
+          "true_solar_time": "06:59:50",
+          "hour_angle_deg": -75.0406,
+          "geometric_altitude_deg": -0.5123,
+          "atmospheric_refraction_deg": 0.5635,
+          "solar_altitude_deg": 0.0513,
+          "solar_azimuth_deg": 117.4495,
+          "sun_direction": {
+            "en": "ESE",
+            "zh": "东偏南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1117.7522,
+          "shadow_azimuth_deg": 297.4495,
+          "shadow_direction": {
+            "en": "WNW",
+            "zh": "西偏北"
+          },
+          "shadow_analysis_grade": "grazing_low_angle_caution"
+        },
+        {
+          "date": "1937-12-16",
+          "local_time_utc8": "08:00:00",
+          "utc_time": "1937-12-16T00:00:00Z",
+          "julian_day": 2428883.5,
+          "solar_declination_deg": -23.2927,
+          "equation_of_time_min": 4.63,
+          "true_solar_time": "07:59:49",
+          "hour_angle_deg": -60.0456,
+          "geometric_altitude_deg": 10.2983,
+          "atmospheric_refraction_deg": 0.0878,
+          "solar_altitude_deg": 10.3861,
+          "solar_azimuth_deg": 126.0175,
+          "sun_direction": {
+            "en": "SE",
+            "zh": "东南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 5.456,
+          "shadow_azimuth_deg": 306.0175,
+          "shadow_direction": {
+            "en": "NW",
+            "zh": "西北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-16",
+          "local_time_utc8": "09:00:00",
+          "utc_time": "1937-12-16T01:00:00Z",
+          "julian_day": 2428883.541667,
+          "solar_declination_deg": -23.2947,
+          "equation_of_time_min": 4.61,
+          "true_solar_time": "08:59:48",
+          "hour_angle_deg": -45.0507,
+          "geometric_altitude_deg": 19.8777,
+          "atmospheric_refraction_deg": 0.046,
+          "solar_altitude_deg": 19.9237,
+          "solar_azimuth_deg": 136.2731,
+          "sun_direction": {
+            "en": "SE",
+            "zh": "东南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 2.7589,
+          "shadow_azimuth_deg": 316.2731,
+          "shadow_direction": {
+            "en": "NW",
+            "zh": "西北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-16",
+          "local_time_utc8": "10:00:00",
+          "utc_time": "1937-12-16T02:00:00Z",
+          "julian_day": 2428883.583333,
+          "solar_declination_deg": -23.2967,
+          "equation_of_time_min": 4.59,
+          "true_solar_time": "09:59:47",
+          "hour_angle_deg": -30.0557,
+          "geometric_altitude_deg": 27.6324,
+          "atmospheric_refraction_deg": 0.0321,
+          "solar_altitude_deg": 27.6645,
+          "solar_azimuth_deg": 148.7194,
+          "sun_direction": {
+            "en": "SSE",
+            "zh": "南偏东"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.9076,
+          "shadow_azimuth_deg": 328.7194,
+          "shadow_direction": {
+            "en": "NNW",
+            "zh": "北偏西"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-16",
+          "local_time_utc8": "11:00:00",
+          "utc_time": "1937-12-16T03:00:00Z",
+          "julian_day": 2428883.625,
+          "solar_declination_deg": -23.2988,
+          "equation_of_time_min": 4.569,
+          "true_solar_time": "10:59:45",
+          "hour_angle_deg": -15.0607,
+          "geometric_altitude_deg": 32.7991,
+          "atmospheric_refraction_deg": 0.0261,
+          "solar_altitude_deg": 32.8253,
+          "solar_azimuth_deg": 163.5058,
+          "sun_direction": {
+            "en": "SSE",
+            "zh": "南偏东"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.5502,
+          "shadow_azimuth_deg": 343.5058,
+          "shadow_direction": {
+            "en": "NNW",
+            "zh": "北偏西"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-16",
+          "local_time_utc8": "12:00:00",
+          "utc_time": "1937-12-16T04:00:00Z",
+          "julian_day": 2428883.666667,
+          "solar_declination_deg": -23.3007,
+          "equation_of_time_min": 4.549,
+          "true_solar_time": "11:59:44",
+          "hour_angle_deg": -0.0658,
+          "geometric_altitude_deg": 34.6389,
+          "atmospheric_refraction_deg": 0.0244,
+          "solar_altitude_deg": 34.6633,
+          "solar_azimuth_deg": 179.9266,
+          "sun_direction": {
+            "en": "S",
+            "zh": "正南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.4462,
+          "shadow_azimuth_deg": 359.9266,
+          "shadow_direction": {
+            "en": "N",
+            "zh": "正北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-16",
+          "local_time_utc8": "13:00:00",
+          "utc_time": "1937-12-16T05:00:00Z",
+          "julian_day": 2428883.708333,
+          "solar_declination_deg": -23.3027,
+          "equation_of_time_min": 4.529,
+          "true_solar_time": "12:59:43",
+          "hour_angle_deg": 14.9292,
+          "geometric_altitude_deg": 32.8268,
+          "atmospheric_refraction_deg": 0.0261,
+          "solar_altitude_deg": 32.8529,
+          "solar_azimuth_deg": 196.3541,
+          "sun_direction": {
+            "en": "SSW",
+            "zh": "南偏西"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.5486,
+          "shadow_azimuth_deg": 16.3541,
+          "shadow_direction": {
+            "en": "NNE",
+            "zh": "北偏东"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-16",
+          "local_time_utc8": "14:00:00",
+          "utc_time": "1937-12-16T06:00:00Z",
+          "julian_day": 2428883.75,
+          "solar_declination_deg": -23.3047,
+          "equation_of_time_min": 4.509,
+          "true_solar_time": "13:59:42",
+          "hour_angle_deg": 29.9241,
+          "geometric_altitude_deg": 27.6832,
+          "atmospheric_refraction_deg": 0.032,
+          "solar_altitude_deg": 27.7152,
+          "solar_azimuth_deg": 211.1565,
+          "sun_direction": {
+            "en": "SSW",
+            "zh": "南偏西"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.9035,
+          "shadow_azimuth_deg": 31.1565,
+          "shadow_direction": {
+            "en": "NNE",
+            "zh": "北偏东"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-16",
+          "local_time_utc8": "15:00:00",
+          "utc_time": "1937-12-16T07:00:00Z",
+          "julian_day": 2428883.791667,
+          "solar_declination_deg": -23.3066,
+          "equation_of_time_min": 4.489,
+          "true_solar_time": "14:59:41",
+          "hour_angle_deg": 44.9191,
+          "geometric_altitude_deg": 19.9455,
+          "atmospheric_refraction_deg": 0.0458,
+          "solar_altitude_deg": 19.9913,
+          "solar_azimuth_deg": 223.6198,
+          "sun_direction": {
+            "en": "SW",
+            "zh": "西南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 2.7488,
+          "shadow_azimuth_deg": 43.6198,
+          "shadow_direction": {
+            "en": "NE",
+            "zh": "东北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-16",
+          "local_time_utc8": "16:00:00",
+          "utc_time": "1937-12-16T08:00:00Z",
+          "julian_day": 2428883.833333,
+          "solar_declination_deg": -23.3086,
+          "equation_of_time_min": 4.469,
+          "true_solar_time": "15:59:39",
+          "hour_angle_deg": 59.914,
+          "geometric_altitude_deg": 10.3779,
+          "atmospheric_refraction_deg": 0.0871,
+          "solar_altitude_deg": 10.465,
+          "solar_azimuth_deg": 233.8886,
+          "sun_direction": {
+            "en": "SW",
+            "zh": "西南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 5.414,
+          "shadow_azimuth_deg": 53.8886,
+          "shadow_direction": {
+            "en": "NE",
+            "zh": "东北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-16",
+          "local_time_utc8": "17:00:00",
+          "utc_time": "1937-12-16T09:00:00Z",
+          "julian_day": 2428883.875,
+          "solar_declination_deg": -23.3105,
+          "equation_of_time_min": 4.448,
+          "true_solar_time": "16:59:38",
+          "hour_angle_deg": 74.909,
+          "geometric_altitude_deg": -0.4248,
+          "atmospheric_refraction_deg": 0.549,
+          "solar_altitude_deg": 0.1243,
+          "solar_azimuth_deg": 242.4648,
+          "sun_direction": {
+            "en": "WSW",
+            "zh": "西偏南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 461.0915,
+          "shadow_azimuth_deg": 62.4648,
+          "shadow_direction": {
+            "en": "ENE",
+            "zh": "东偏北"
+          },
+          "shadow_analysis_grade": "grazing_low_angle_caution"
+        }
+      ]
+    },
+    {
+      "date": "1937-12-17",
+      "daily_events_utc8": {
+        "sunrise": "06:58:54",
+        "sunrise_azimuth_deg": 117.2804,
+        "solar_noon": "12:00:33",
+        "solar_noon_altitude_deg": 34.6196,
+        "solar_noon_min_shadow_1m_m": 1.4485,
+        "sunset": "17:02:31",
+        "sunset_azimuth_deg": 242.6991,
+        "daylight_duration_hours": 10.0602,
+        "reliable_shadow_window_alt_ge_5deg": {
+          "start": "07:29:36",
+          "end": "16:31:50"
+        }
+      },
+      "hourly_table_07_to_17": [
+        {
+          "date": "1937-12-17",
+          "local_time_utc8": "07:00:00",
+          "utc_time": "1937-12-16T23:00:00Z",
+          "julian_day": 2428884.458333,
+          "solar_declination_deg": -23.336,
+          "equation_of_time_min": 4.165,
+          "true_solar_time": "06:59:21",
+          "hour_angle_deg": -75.1618,
+          "geometric_altitude_deg": -0.6295,
+          "atmospheric_refraction_deg": 0.5834,
+          "solar_altitude_deg": -0.0462,
+          "solar_azimuth_deg": 117.4228,
+          "sun_direction": {
+            "en": "ESE",
+            "zh": "东偏南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": null,
+          "shadow_azimuth_deg": null,
+          "shadow_direction": null,
+          "shadow_analysis_grade": "horizon_partial_disk_no_crisp_shadow"
+        },
+        {
+          "date": "1937-12-17",
+          "local_time_utc8": "08:00:00",
+          "utc_time": "1937-12-17T00:00:00Z",
+          "julian_day": 2428884.5,
+          "solar_declination_deg": -23.3378,
+          "equation_of_time_min": 4.145,
+          "true_solar_time": "07:59:20",
+          "hour_angle_deg": -60.1669,
+          "geometric_altitude_deg": 10.1852,
+          "atmospheric_refraction_deg": 0.0887,
+          "solar_altitude_deg": 10.2738,
+          "solar_azimuth_deg": 125.9764,
+          "sun_direction": {
+            "en": "SE",
+            "zh": "东南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 5.517,
+          "shadow_azimuth_deg": 305.9764,
+          "shadow_direction": {
+            "en": "NW",
+            "zh": "西北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-17",
+          "local_time_utc8": "09:00:00",
+          "utc_time": "1937-12-17T01:00:00Z",
+          "julian_day": 2428884.541667,
+          "solar_declination_deg": -23.3395,
+          "equation_of_time_min": 4.124,
+          "true_solar_time": "08:59:19",
+          "hour_angle_deg": -45.172,
+          "geometric_altitude_deg": 19.7721,
+          "atmospheric_refraction_deg": 0.0463,
+          "solar_altitude_deg": 19.8184,
+          "solar_azimuth_deg": 136.2123,
+          "sun_direction": {
+            "en": "SE",
+            "zh": "东南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 2.7748,
+          "shadow_azimuth_deg": 316.2123,
+          "shadow_direction": {
+            "en": "NW",
+            "zh": "西北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-17",
+          "local_time_utc8": "10:00:00",
+          "utc_time": "1937-12-17T02:00:00Z",
+          "julian_day": 2428884.583333,
+          "solar_declination_deg": -23.3412,
+          "equation_of_time_min": 4.104,
+          "true_solar_time": "09:59:18",
+          "hour_angle_deg": -30.1771,
+          "geometric_altitude_deg": 27.54,
+          "atmospheric_refraction_deg": 0.0322,
+          "solar_altitude_deg": 27.5722,
+          "solar_azimuth_deg": 148.6331,
+          "sun_direction": {
+            "en": "SSE",
+            "zh": "南偏东"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.9151,
+          "shadow_azimuth_deg": 328.6331,
+          "shadow_direction": {
+            "en": "NNW",
+            "zh": "北偏西"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-17",
+          "local_time_utc8": "11:00:00",
+          "utc_time": "1937-12-17T03:00:00Z",
+          "julian_day": 2428884.625,
+          "solar_declination_deg": -23.3428,
+          "equation_of_time_min": 4.084,
+          "true_solar_time": "10:59:16",
+          "hour_angle_deg": -15.1821,
+          "geometric_altitude_deg": 32.7273,
+          "atmospheric_refraction_deg": 0.0262,
+          "solar_altitude_deg": 32.7535,
+          "solar_azimuth_deg": 163.3917,
+          "sun_direction": {
+            "en": "SSE",
+            "zh": "南偏东"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.5545,
+          "shadow_azimuth_deg": 343.3917,
+          "shadow_direction": {
+            "en": "NNW",
+            "zh": "北偏西"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-17",
+          "local_time_utc8": "12:00:00",
+          "utc_time": "1937-12-17T04:00:00Z",
+          "julian_day": 2428884.666667,
+          "solar_declination_deg": -23.3445,
+          "equation_of_time_min": 4.064,
+          "true_solar_time": "11:59:15",
+          "hour_angle_deg": -0.1872,
+          "geometric_altitude_deg": 34.5949,
+          "atmospheric_refraction_deg": 0.0244,
+          "solar_altitude_deg": 34.6193,
+          "solar_azimuth_deg": 179.7912,
+          "sun_direction": {
+            "en": "S",
+            "zh": "正南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.4485,
+          "shadow_azimuth_deg": 359.7912,
+          "shadow_direction": {
+            "en": "N",
+            "zh": "正北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-17",
+          "local_time_utc8": "13:00:00",
+          "utc_time": "1937-12-17T05:00:00Z",
+          "julian_day": 2428884.708333,
+          "solar_declination_deg": -23.3462,
+          "equation_of_time_min": 4.043,
+          "true_solar_time": "12:59:14",
+          "hour_angle_deg": 14.8077,
+          "geometric_altitude_deg": 32.8137,
+          "atmospheric_refraction_deg": 0.0261,
+          "solar_altitude_deg": 32.8398,
+          "solar_azimuth_deg": 196.2125,
+          "sun_direction": {
+            "en": "SSW",
+            "zh": "南偏西"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.5493,
+          "shadow_azimuth_deg": 16.2125,
+          "shadow_direction": {
+            "en": "NNE",
+            "zh": "北偏东"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-17",
+          "local_time_utc8": "14:00:00",
+          "utc_time": "1937-12-17T06:00:00Z",
+          "julian_day": 2428884.75,
+          "solar_declination_deg": -23.3478,
+          "equation_of_time_min": 4.023,
+          "true_solar_time": "13:59:13",
+          "hour_angle_deg": 29.8026,
+          "geometric_altitude_deg": 27.6985,
+          "atmospheric_refraction_deg": 0.032,
+          "solar_altitude_deg": 27.7305,
+          "solar_azimuth_deg": 211.0225,
+          "sun_direction": {
+            "en": "SSW",
+            "zh": "南偏西"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.9023,
+          "shadow_azimuth_deg": 31.0225,
+          "shadow_direction": {
+            "en": "NNE",
+            "zh": "北偏东"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-17",
+          "local_time_utc8": "15:00:00",
+          "utc_time": "1937-12-17T07:00:00Z",
+          "julian_day": 2428884.791667,
+          "solar_declination_deg": -23.3494,
+          "equation_of_time_min": 4.003,
+          "true_solar_time": "14:59:11",
+          "hour_angle_deg": 44.7975,
+          "geometric_altitude_deg": 19.9835,
+          "atmospheric_refraction_deg": 0.0458,
+          "solar_altitude_deg": 20.0292,
+          "solar_azimuth_deg": 223.4992,
+          "sun_direction": {
+            "en": "SW",
+            "zh": "西南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 2.7431,
+          "shadow_azimuth_deg": 43.4992,
+          "shadow_direction": {
+            "en": "NE",
+            "zh": "东北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-17",
+          "local_time_utc8": "16:00:00",
+          "utc_time": "1937-12-17T08:00:00Z",
+          "julian_day": 2428884.833333,
+          "solar_declination_deg": -23.3511,
+          "equation_of_time_min": 3.982,
+          "true_solar_time": "15:59:10",
+          "hour_angle_deg": 59.7925,
+          "geometric_altitude_deg": 10.4328,
+          "atmospheric_refraction_deg": 0.0867,
+          "solar_altitude_deg": 10.5195,
+          "solar_azimuth_deg": 233.7807,
+          "sun_direction": {
+            "en": "SW",
+            "zh": "西南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 5.3853,
+          "shadow_azimuth_deg": 53.7807,
+          "shadow_direction": {
+            "en": "NE",
+            "zh": "东北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-17",
+          "local_time_utc8": "17:00:00",
+          "utc_time": "1937-12-17T09:00:00Z",
+          "julian_day": 2428884.875,
+          "solar_declination_deg": -23.3527,
+          "equation_of_time_min": 3.962,
+          "true_solar_time": "16:59:09",
+          "hour_angle_deg": 74.7874,
+          "geometric_altitude_deg": -0.3576,
+          "atmospheric_refraction_deg": 0.5381,
+          "solar_altitude_deg": 0.1804,
+          "solar_azimuth_deg": 242.3661,
+          "sun_direction": {
+            "en": "WSW",
+            "zh": "西偏南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 317.5503,
+          "shadow_azimuth_deg": 62.3661,
+          "shadow_direction": {
+            "en": "ENE",
+            "zh": "东偏北"
+          },
+          "shadow_analysis_grade": "grazing_low_angle_caution"
+        }
+      ]
+    },
+    {
+      "date": "1937-12-18",
+      "daily_events_utc8": {
+        "sunrise": "06:59:31",
+        "sunrise_azimuth_deg": 117.3263,
+        "solar_noon": "12:01:01",
+        "solar_noon_altitude_deg": 34.5836,
+        "solar_noon_min_shadow_1m_m": 1.4505,
+        "sunset": "17:02:54",
+        "sunset_azimuth_deg": 242.6572,
+        "daylight_duration_hours": 10.0566,
+        "reliable_shadow_window_alt_ge_5deg": {
+          "start": "07:30:13",
+          "end": "16:32:13"
+        }
+      },
+      "hourly_table_07_to_17": [
+        {
+          "date": "1937-12-18",
+          "local_time_utc8": "07:00:00",
+          "utc_time": "1937-12-17T23:00:00Z",
+          "julian_day": 2428885.458333,
+          "solar_declination_deg": -23.3736,
+          "equation_of_time_min": 3.677,
+          "true_solar_time": "06:58:52",
+          "hour_angle_deg": -75.284,
+          "geometric_altitude_deg": -0.743,
+          "atmospheric_refraction_deg": 0.6028,
+          "solar_altitude_deg": -0.1402,
+          "solar_azimuth_deg": 117.3894,
+          "sun_direction": {
+            "en": "ESE",
+            "zh": "东偏南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": null,
+          "shadow_azimuth_deg": null,
+          "shadow_direction": null,
+          "shadow_analysis_grade": "horizon_partial_disk_no_crisp_shadow"
+        },
+        {
+          "date": "1937-12-18",
+          "local_time_utc8": "08:00:00",
+          "utc_time": "1937-12-18T00:00:00Z",
+          "julian_day": 2428885.5,
+          "solar_declination_deg": -23.375,
+          "equation_of_time_min": 3.656,
+          "true_solar_time": "07:58:51",
+          "hour_angle_deg": -60.2891,
+          "geometric_altitude_deg": 10.0766,
+          "atmospheric_refraction_deg": 0.0895,
+          "solar_altitude_deg": 10.1661,
+          "solar_azimuth_deg": 125.929,
+          "sun_direction": {
+            "en": "SE",
+            "zh": "东南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 5.5767,
+          "shadow_azimuth_deg": 305.929,
+          "shadow_direction": {
+            "en": "NW",
+            "zh": "西北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-18",
+          "local_time_utc8": "09:00:00",
+          "utc_time": "1937-12-18T01:00:00Z",
+          "julian_day": 2428885.541667,
+          "solar_declination_deg": -23.3764,
+          "equation_of_time_min": 3.636,
+          "true_solar_time": "08:58:49",
+          "hour_angle_deg": -45.2942,
+          "geometric_altitude_deg": 19.672,
+          "atmospheric_refraction_deg": 0.0465,
+          "solar_altitude_deg": 19.7185,
+          "solar_azimuth_deg": 136.1457,
+          "sun_direction": {
+            "en": "SE",
+            "zh": "东南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 2.79,
+          "shadow_azimuth_deg": 316.1457,
+          "shadow_direction": {
+            "en": "NW",
+            "zh": "西北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-18",
+          "local_time_utc8": "10:00:00",
+          "utc_time": "1937-12-18T02:00:00Z",
+          "julian_day": 2428885.583333,
+          "solar_declination_deg": -23.3778,
+          "equation_of_time_min": 3.615,
+          "true_solar_time": "09:58:48",
+          "hour_angle_deg": -30.2993,
+          "geometric_altitude_deg": 27.4539,
+          "atmospheric_refraction_deg": 0.0323,
+          "solar_altitude_deg": 27.4862,
+          "solar_azimuth_deg": 148.5421,
+          "sun_direction": {
+            "en": "SSE",
+            "zh": "南偏东"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.9221,
+          "shadow_azimuth_deg": 328.5421,
+          "shadow_direction": {
+            "en": "NNW",
+            "zh": "北偏西"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-18",
+          "local_time_utc8": "11:00:00",
+          "utc_time": "1937-12-18T03:00:00Z",
+          "julian_day": 2428885.625,
+          "solar_declination_deg": -23.3792,
+          "equation_of_time_min": 3.595,
+          "true_solar_time": "10:58:47",
+          "hour_angle_deg": -15.3044,
+          "geometric_altitude_deg": 32.6625,
+          "atmospheric_refraction_deg": 0.0263,
+          "solar_altitude_deg": 32.6888,
+          "solar_azimuth_deg": 163.2746,
+          "sun_direction": {
+            "en": "SSE",
+            "zh": "南偏东"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.5583,
+          "shadow_azimuth_deg": 343.2746,
+          "shadow_direction": {
+            "en": "NNW",
+            "zh": "北偏西"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-18",
+          "local_time_utc8": "12:00:00",
+          "utc_time": "1937-12-18T04:00:00Z",
+          "julian_day": 2428885.666667,
+          "solar_declination_deg": -23.3805,
+          "equation_of_time_min": 3.574,
+          "true_solar_time": "11:58:46",
+          "hour_angle_deg": -0.3095,
+          "geometric_altitude_deg": 34.5584,
+          "atmospheric_refraction_deg": 0.0245,
+          "solar_altitude_deg": 34.5829,
+          "solar_azimuth_deg": 179.6551,
+          "sun_direction": {
+            "en": "S",
+            "zh": "正南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.4505,
+          "shadow_azimuth_deg": 359.6551,
+          "shadow_direction": {
+            "en": "N",
+            "zh": "正北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-18",
+          "local_time_utc8": "13:00:00",
+          "utc_time": "1937-12-18T05:00:00Z",
+          "julian_day": 2428885.708333,
+          "solar_declination_deg": -23.3818,
+          "equation_of_time_min": 3.554,
+          "true_solar_time": "12:58:44",
+          "hour_angle_deg": 14.6854,
+          "geometric_altitude_deg": 32.8081,
+          "atmospheric_refraction_deg": 0.0261,
+          "solar_altitude_deg": 32.8342,
+          "solar_azimuth_deg": 196.0725,
+          "sun_direction": {
+            "en": "SSW",
+            "zh": "南偏西"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.5497,
+          "shadow_azimuth_deg": 16.0725,
+          "shadow_direction": {
+            "en": "NNE",
+            "zh": "北偏东"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-18",
+          "local_time_utc8": "14:00:00",
+          "utc_time": "1937-12-18T06:00:00Z",
+          "julian_day": 2428885.75,
+          "solar_declination_deg": -23.3832,
+          "equation_of_time_min": 3.534,
+          "true_solar_time": "13:58:43",
+          "hour_angle_deg": 29.6803,
+          "geometric_altitude_deg": 27.7207,
+          "atmospheric_refraction_deg": 0.032,
+          "solar_altitude_deg": 27.7527,
+          "solar_azimuth_deg": 210.8919,
+          "sun_direction": {
+            "en": "SSW",
+            "zh": "南偏西"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 1.9005,
+          "shadow_azimuth_deg": 30.8919,
+          "shadow_direction": {
+            "en": "NNE",
+            "zh": "北偏东"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-18",
+          "local_time_utc8": "15:00:00",
+          "utc_time": "1937-12-18T07:00:00Z",
+          "julian_day": 2428885.791667,
+          "solar_declination_deg": -23.3845,
+          "equation_of_time_min": 3.513,
+          "true_solar_time": "14:58:42",
+          "hour_angle_deg": 44.6752,
+          "geometric_altitude_deg": 20.0277,
+          "atmospheric_refraction_deg": 0.0457,
+          "solar_altitude_deg": 20.0734,
+          "solar_azimuth_deg": 223.3832,
+          "sun_direction": {
+            "en": "SW",
+            "zh": "西南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 2.7366,
+          "shadow_azimuth_deg": 43.3832,
+          "shadow_direction": {
+            "en": "NE",
+            "zh": "东北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-18",
+          "local_time_utc8": "16:00:00",
+          "utc_time": "1937-12-18T08:00:00Z",
+          "julian_day": 2428885.833333,
+          "solar_declination_deg": -23.3857,
+          "equation_of_time_min": 3.493,
+          "true_solar_time": "15:58:41",
+          "hour_angle_deg": 59.6701,
+          "geometric_altitude_deg": 10.4932,
+          "atmospheric_refraction_deg": 0.0863,
+          "solar_altitude_deg": 10.5795,
+          "solar_azimuth_deg": 233.6782,
+          "sun_direction": {
+            "en": "SW",
+            "zh": "西南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 5.3541,
+          "shadow_azimuth_deg": 53.6782,
+          "shadow_direction": {
+            "en": "NE",
+            "zh": "东北"
+          },
+          "shadow_analysis_grade": "high_precision"
+        },
+        {
+          "date": "1937-12-18",
+          "local_time_utc8": "17:00:00",
+          "utc_time": "1937-12-18T09:00:00Z",
+          "julian_day": 2428885.875,
+          "solar_declination_deg": -23.387,
+          "equation_of_time_min": 3.472,
+          "true_solar_time": "16:58:40",
+          "hour_angle_deg": 74.6649,
+          "geometric_altitude_deg": -0.2856,
+          "atmospheric_refraction_deg": 0.5265,
+          "solar_altitude_deg": 0.241,
+          "solar_azimuth_deg": 242.2732,
+          "sun_direction": {
+            "en": "WSW",
+            "zh": "西偏南"
+          },
+          "is_daylight": true,
+          "shadow_length_1m_pole_m": 237.7775,
+          "shadow_azimuth_deg": 62.2732,
+          "shadow_direction": {
+            "en": "ENE",
+            "zh": "东偏北"
+          },
+          "shadow_analysis_grade": "grazing_low_angle_caution"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+---
+import assetsData from '../data/assets_329.json';
+import { withBase } from '../../site.config.mjs';
+
+interface Props {
+  lang: 'zh' | 'en' | 'ja';
+}
+
+const { lang } = Astro.props;
+const allAssets = assetsData.assets;
+const hostedAssets = allAssets.filter((a) => a.hosting_allowed);
+const externalAssets = allAssets.filter((a) => !a.hosting_allowed);
+
+const ui = {
+  zh: {
+    allTab: `全部 329 项清单`,
+    hostedTab: `251 张站内托管公版原页`,
+    extTab: `78 项外部馆藏只链记录 (0 本地文件)`,
+    searchPh: '按 asset_id、关联档案 ID、馆藏署名或 SHA-256 过滤…',
+    colId: '资产 ID',
+    colMode: '分轨状态',
+    colLinked: '关联档案',
+    colAttr: '许可与署名说明',
+    colHash: '原件 SHA-256 / 外链',
+    hostedBadge: 'HOSTED · 公版',
+    extBadge: 'LINK-ONLY · 零镜像',
+    viewFile: '查看原图 ↗',
+    viewOfficial: '访问官方源 ↗',
+  },
+  en: {
+    allTab: `All 329 Assets`,
+    hostedTab: `251 Hosted Public Domain Scans`,
+    extTab: `78 External Link-Only Records (0 Local Files)`,
+    searchPh: 'Filter by asset_id, linked record ID, institution, or SHA-256…',
+    colId: 'Asset ID',
+    colMode: 'Copyright Track',
+    colLinked: 'Linked Records',
+    colAttr: 'License & Attribution',
+    colHash: 'Original SHA-256 & Source',
+    hostedBadge: 'HOSTED · PD/CC-BY',
+    extBadge: 'LINK-ONLY · 0 LOCAL',
+    viewFile: 'Open Scan ↗',
+    viewOfficial: 'Official URL ↗',
+  },
+  ja: {
+    allTab: `全 329 点目録`,
+    hostedTab: `251 点 収録パブリックドメイン原頁`,
+    extTab: `78 点 外部所蔵リンク専用（複製ゼロ）`,
+    searchPh: 'asset_id・関連ID・所蔵機関・SHA-256で絞り込み…',
+    colId: '資産 ID',
+    colMode: '著作権区分',
+    colLinked: '関連史料',
+    colAttr: 'ライセンス・出典表記',
+    colHash: '原件 SHA-256 / 公式URL',
+    hostedBadge: '収録済・公版',
+    extBadge: '外部リンク専用',
+    viewFile: '画像を開く ↗',
+    viewOfficial: '公式URL ↗',
+  },
+}[lang];
+---
+
+<div class="not-content arch-wb">
+<div class="arch-filter-panel" id="ledger-controls">
+  <div class="arch-tier-pills" style="margin-bottom:0.75rem;">
+    <button type="button" class="arch-pill-btn active" data-track="all">{ui.allTab}</button>
+    <button type="button" class="arch-pill-btn" data-track="hosted">{ui.hostedTab} ({hostedAssets.length})</button>
+    <button type="button" class="arch-pill-btn" data-track="external">{ui.extTab} ({externalAssets.length})</button>
+  </div>
+  <input type="search" id="ledger-q" class="arch-input" placeholder={ui.searchPh} aria-label={ui.searchPh} />
+</div>
+
+<div class="arch-table-wrap">
+  <table id="ledger-table">
+    <thead>
+      <tr>
+        <th>{ui.colId}</th>
+        <th>{ui.colMode}</th>
+        <th>{ui.colLinked}</th>
+        <th>{ui.colAttr}</th>
+        <th>{ui.colHash}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {allAssets.map((a) => {
+        const blob = `${a.asset_id} ${a.linked_record_ids.join(' ')} ${a.attribution_text} ${a.license} ${a.original_sha256}`.toLowerCase();
+        return (
+          <tr data-track={a.hosting_allowed ? 'hosted' : 'external'} data-search={blob}>
+            <td><code>{a.asset_id}</code></td>
+            <td>
+              {a.hosting_allowed ? (
+                <span class="arch-badge arch-badge-hosted">{ui.hostedBadge}</span>
+              ) : (
+                <span class="arch-badge arch-badge-external">{ui.extBadge}</span>
+              )}
+            </td>
+            <td>
+              {a.linked_record_ids.map((cid) => (
+                <a class="arch-cross-chip" href={withBase(`/${lang}/catalog/#${cid}`)}>{cid}</a>
+              ))}
+            </td>
+            <td>
+              <div style="font-weight:600;color:var(--arch-ink);">{a.attribution_text}</div>
+              <div style="font-size:0.76rem;color:var(--arch-ink-muted);margin-top:0.2rem;">{a.copyright_basis[lang]}</div>
+            </td>
+            <td>
+              <div class="arch-sha">{a.original_sha256.slice(0, 16)}…</div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.25rem;font-size:0.76rem;">
+                {a.hosting_allowed && a.local_file && (
+                  <a href={withBase(a.local_file)} target="_blank" rel="noopener noreferrer" style="color:var(--arch-emerald);font-weight:600;">
+                    {ui.viewFile}
+                  </a>
+                )}
+                {(a.source_page_url || a.direct_source_url) && (
+                  <a href={a.source_page_url || a.direct_source_url} target="_blank" rel="noopener noreferrer" style="color:var(--arch-vermilion);font-weight:600;">
+                    {ui.viewOfficial}
+                  </a>
+                )}
+              </div>
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+</div>
+
+<script is:inline>
+  (function () {
+    const btns = Array.from(document.querySelectorAll('#ledger-controls .arch-pill-btn'));
+    const qEl = document.getElementById('ledger-q');
+    const rows = Array.from(document.querySelectorAll('#ledger-table tbody tr'));
+    let activeTrack = 'all';
+
+    function run() {
+      const q = (qEl?.value || '').trim().toLowerCase();
+      for (const tr of rows) {
+        const okTrack = activeTrack === 'all' || tr.dataset.track === activeTrack;
+        const okQ = !q || (tr.dataset.search || '').includes(q);
+        tr.style.display = okTrack && okQ ? '' : 'none';
+      }
+    }
+
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        activeTrack = b.dataset.track || 'all';
+        btns.forEach((x) => x.classList.toggle('active', x === b));
+        run();
+      });
+    });
+    qEl?.addEventListener('input', run);
+  })();
+</script>

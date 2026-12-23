@@ -1,0 +1,322 @@
+---
+import spatialData from '../data/spatial_matrix.json';
+import solarData from '../data/solar_ephemeris.json';
+import { withBase } from '../../site.config.mjs';
+
+interface Props {
+  lang: 'zh' | 'en' | 'ja';
+}
+
+const { lang } = Astro.props;
+const anchors = spatialData.anchors;
+const pairs = spatialData.pairwise_undirected;
+const bounds = solarData.forensic_physical_bounds_dec13_to_18;
+const days = solarData.days;
+const dec13Hours = days[0].hourly_table_07_to_17;
+
+// Map ENU km coordinates onto SVG canvas (width 700, height 430)
+// East range: -4.75 to +0.40 km; North range: -4.36 to +7.33 km
+function mapX(eastKm: number) {
+  return 440 + eastKm * 68;
+}
+function mapY(northKm: number) {
+  return 268 - northKm * 29;
+}
+
+const anchorNamesJa: Record<string, string> = {
+  rabe_house: '小粉橋1号 ラーベ邸',
+  drum_tower_hospital: '鼓楼病院（金陵大学病院）',
+  ginling_college: '金陵女子文理学院',
+  xinlukou_no5: '新路口5号（夏淑琴一家現場）',
+  xiaguan_riverfront: '下関江岸（中山碼頭基準）',
+  mufushan_caoxiexia: '幕府山・草鞋峡',
+};
+
+const getName = (a: any) =>
+  lang === 'zh' ? a.name_zh : lang === 'ja' ? (anchorNamesJa[a.id] || a.name_zh) : a.name_en;
+
+const anchorById = new Map(anchors.map((a) => [a.id, a]));
+const rabe = anchorById.get('rabe_house')!;
+const hospital = anchorById.get('drum_tower_hospital')!;
+const ginling = anchorById.get('ginling_college')!;
+
+const ui = {
+  zh: {
+    spatialTitle: '一、WGS-84 六大核心历史锚点球面空间矩阵',
+    spatialDesc: '采用 WGS-84（EPSG:4326，零 GCJ-02 偏移）与 IUGG 球面 Haversine 模型（R = 6,371,008.8 m），以小粉桥 1 号拉贝故居为局部坐标原点。',
+    svgLegendSafe: '安全区紧凑三角（最大跨度 1.525 km）',
+    svgLegendOuter: '外环案发/杀戮锚点（4.4–7.4 km）',
+    pairFrom: '起点',
+    pairTo: '终点',
+    pairDist: '球面距离',
+    pairBearing: '方位角',
+    pairWalk: '直线步行估算',
+    solarTitle: '二、1937 年 12 月 13–18 日南京太阳星历物理校验库',
+    solarDesc: '基于 Jean Meeus / NOAA 太阳位置算法（历史 ΔT = +24.0s，Saemundsson 连续大气折射修正），精度 < 0.02°（仰角 ≥ 5°）。',
+    maxAlt: '最大太阳高度角',
+    minShadow: '最小影长/物高比',
+    validArc: '合法阴影方位扇区',
+    forbiddenArc: '物理不可能阴影区',
+    date: '日期',
+    sunrise: '日出 (UTC+8)',
+    noon: '正午 (UTC+8)',
+    noonAlt: '正午仰角',
+    noonShadow: '1m 杆最短影长',
+    sunset: '日落 (UTC+8)',
+    dec13Title: '1937 年 12 月 13 日逐时太阳高度与阴影参数表（UTC+8）',
+    timeCol: '东八区时刻',
+    altCol: '视仰角',
+    azCol: '太阳方位角',
+    shLenCol: '1m 杆影长',
+    shAzCol: '阴影方位',
+    dlSpatial: '下载空间矩阵 JSON',
+    dlSolar: '下载太阳星历 JSON',
+  },
+  en: {
+    spatialTitle: '1. WGS-84 Six-Anchor Geodesic Spatial Matrix',
+    spatialDesc: 'Computed on WGS-84 (EPSG:4326, zero GCJ-02 offset) using Spherical Haversine (IUGG mean radius R = 6,371,008.8 m), centered at 1 Xiaofenqiao (John Rabe House).',
+    svgLegendSafe: 'Compact Safety Zone Triangle (max span 1.525 km)',
+    svgLegendOuter: 'Outer Ring Massacre / Case Sites (4.4–7.4 km)',
+    pairFrom: 'Origin',
+    pairTo: 'Destination',
+    pairDist: 'Geodesic Distance',
+    pairBearing: 'Bearing',
+    pairWalk: 'Est. Walk (4.5 km/h)',
+    solarTitle: '2. Nanjing Solar Ephemeris (Dec 13–18, 1937)',
+    solarDesc: 'Computed via Jean Meeus / NOAA Solar Position Algorithm (historical ΔT = +24.0s, Saemundsson continuous refraction), accuracy < 0.02° for altitude ≥ 5°.',
+    maxAlt: 'Max Solar Altitude',
+    minShadow: 'Min Shadow / Height Ratio',
+    validArc: 'Valid Northern Shadow Arc',
+    forbiddenArc: 'Physically Impossible Zone',
+    date: 'Date',
+    sunrise: 'Sunrise (UTC+8)',
+    noon: 'Solar Noon',
+    noonAlt: 'Noon Altitude',
+    noonShadow: 'Min 1m Shadow',
+    sunset: 'Sunset (UTC+8)',
+    dec13Title: 'Dec 13, 1937 Hourly Solar Altitude & Shadow Table (UTC+8)',
+    timeCol: 'Local Time',
+    altCol: 'Apparent Alt.',
+    azCol: 'Sun Azimuth',
+    shLenCol: '1m Pole Shadow',
+    shAzCol: 'Shadow Azimuth',
+    dlSpatial: 'Download Spatial Matrix JSON',
+    dlSolar: 'Download Solar Ephemeris JSON',
+  },
+  ja: {
+    spatialTitle: '1. WGS-84 六大歴史拠点 球面空間マトリクス',
+    spatialDesc: 'WGS-84（EPSG:4326・GCJ-02偏移ゼロ）およびIUGG球面ハーバーサイン式（R = 6,371,008.8m）により、小粉橋1号ラーベ邸を原点として算出。',
+    svgLegendSafe: '安全区中核トライアングル（最大径 1.525 km）',
+    svgLegendOuter: '外周事件・虐殺拠点（4.4〜7.4 km）',
+    pairFrom: '起点',
+    pairTo: '終点',
+    pairDist: '球面距離',
+    pairBearing: '方位角',
+    pairWalk: '直線徒歩換算',
+    solarTitle: '2. 1937年12月13〜18日 南京太陽暦・影長物理境界',
+    solarDesc: 'Jean Meeus / NOAA 太陽位置アルゴリズム（歴史ΔT=+24.0s・Saemundsson大気屈折補正）に基づく計算。高度5°以上で精度0.02°未満。',
+    maxAlt: '最大太陽高度',
+    minShadow: '最小影長／物体高比',
+    validArc: '物理的に成立する影方位',
+    forbiddenArc: '物理的不可能領域',
+    date: '日付',
+    sunrise: '日の出 (UTC+8)',
+    noon: '南中 (UTC+8)',
+    noonAlt: '南中高度',
+    noonShadow: '1m棒最短影長',
+    sunset: '日の入 (UTC+8)',
+    dec13Title: '1937年12月13日 毎時太陽高度・影長テーブル（UTC+8）',
+    timeCol: '現地時刻',
+    altCol: '視高度',
+    azCol: '太陽方位角',
+    shLenCol: '1m棒影長',
+    shAzCol: '影の方位',
+    dlSpatial: '空間行列 JSON をダウンロード',
+    dlSolar: '太陽暦 JSON をダウンロード',
+  },
+}[lang];
+---
+
+<div class="not-content arch-wb">
+<h2 class="arch-serif">{ui.spatialTitle}</h2>
+<p style="color:var(--arch-ink-muted);">{ui.spatialDesc}</p>
+
+<div class="arch-actions" style="margin-bottom:1.25rem;">
+  <a class="arch-btn" href={withBase('/data/nanjing_1937_spatial_matrix.json')}>{ui.dlSpatial}</a>
+  <a class="arch-btn" href={withBase('/data/nanjing_1937_solar_ephemeris.json')}>{ui.dlSolar}</a>
+</div>
+
+<div class="arch-diagram-box">
+  <svg viewBox="0 0 700 430" width="100%" style="max-width:700px;display:block;margin:0 auto;" role="img" aria-label="Nanjing 1937 Six-Anchor WGS-84 Spatial Coordinate Diagram">
+    <defs>
+      <pattern id="archGrid" width="34" height="34" patternUnits="userSpaceOnUse">
+        <path d="M 34 0 L 0 0 0 34" fill="none" stroke="rgba(140,120,95,0.18)" stroke-width="1" />
+      </pattern>
+    </defs>
+    <rect x="0" y="0" width="700" height="430" fill="url(#archGrid)" rx="4" />
+
+    <!-- Reference axes through Rabe House (0,0) -->
+    <line x1={mapX(0)} y1="16" x2={mapX(0)} y2="414" stroke="rgba(140,120,95,0.35)" stroke-dasharray="4 4" />
+    <line x1="16" y1={mapY(0)} x2="684" y2={mapY(0)} stroke="rgba(140,120,95,0.35)" stroke-dasharray="4 4" />
+    <text x={mapX(0) + 6} y="28" fill="currentColor" font-size="11" font-family="monospace" opacity="0.7">N (+Y km)</text>
+    <text x="615" y={mapY(0) - 6} fill="currentColor" font-size="11" font-family="monospace" opacity="0.7">E (+X km)</text>
+
+    <!-- Dashed lines from Rabe House to outer sites -->
+    {anchors.filter((a) => !a.in_safety_zone).map((a) => (
+      <line
+        x1={mapX(0)}
+        y1={mapY(0)}
+        x2={mapX(a.local_enu_from_rabe_house.blender_x_km)}
+        y2={mapY(a.local_enu_from_rabe_house.blender_y_km)}
+        stroke="#8a6424"
+        stroke-width="1.3"
+        stroke-dasharray="5 4"
+        opacity="0.75"
+      />
+    ))}
+
+    <!-- Compact Safety Zone triangle -->
+    <polygon
+      points={`${mapX(rabe.local_enu_from_rabe_house.blender_x_km)},${mapY(rabe.local_enu_from_rabe_house.blender_y_km)} ${mapX(hospital.local_enu_from_rabe_house.blender_x_km)},${mapY(hospital.local_enu_from_rabe_house.blender_y_km)} ${mapX(ginling.local_enu_from_rabe_house.blender_x_km)},${mapY(ginling.local_enu_from_rabe_house.blender_y_km)}`}
+      fill="rgba(158, 42, 34, 0.18)"
+      stroke="#c93b2f"
+      stroke-width="2"
+    />
+
+    <!-- Anchor points -->
+    {anchors.map((a) => {
+      const cx = mapX(a.local_enu_from_rabe_house.blender_x_km);
+      const cy = mapY(a.local_enu_from_rabe_house.blender_y_km);
+      const isSafe = a.in_safety_zone;
+      const dx = a.id === 'ginling_college' ? -135 : a.id === 'xiaguan_riverfront' ? -20 : 12;
+      const dy = a.id === 'drum_tower_hospital' ? -10 : a.id === 'rabe_house' ? 16 : a.id === 'xiaguan_riverfront' ? -12 : 4;
+      return (
+        <g>
+          <circle cx={cx} cy={cy} r={isSafe ? 6 : 5.5} fill={isSafe ? '#c93b2f' : '#8a6424'} stroke="#fffdf8" stroke-width="1.8" />
+          <text x={cx + dx} y={cy + dy} fill="currentColor" font-size="11.5" font-weight="700" font-family="sans-serif">
+            {getName(a)}
+          </text>
+        </g>
+      );
+    })}
+
+    <!-- Highlight callout for 600.7m -->
+    <rect x="20" y="345" width="335" height="68" rx="4" fill="rgba(158,42,34,0.09)" stroke="rgba(158,42,34,0.35)" />
+    <text x="32" y="368" fill="#c93b2f" font-size="11.5" font-weight="700" font-family="monospace">● {ui.svgLegendSafe}</text>
+    <text x="32" y="387" fill="#8a6424" font-size="11.5" font-weight="700" font-family="monospace">● {ui.svgLegendOuter}</text>
+    <text x="32" y="404" fill="currentColor" font-size="10.5" font-family="monospace" opacity="0.8">Rabe ↔ Drum Tower Hospital: 600.7 m (8.0 min walk)</text>
+  </svg>
+</div>
+
+<div class="arch-table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>{ui.pairFrom}</th>
+        <th>{ui.pairTo}</th>
+        <th>{ui.pairDist}</th>
+        <th>{ui.pairBearing}</th>
+        <th>{ui.pairWalk}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {pairs.map((p) => {
+        const fromA = anchorById.get(p.from_id);
+        const toA = anchorById.get(p.to_id);
+        return (
+          <tr>
+            <td>{fromA ? getName(fromA) : p.from_name_zh}</td>
+            <td>{toA ? getName(toA) : p.to_name_zh}</td>
+            <td><code>{p.distance_m} m ({p.distance_km} km)</code></td>
+            <td><code>{p.bearing_from_to_deg}° ({p.bearing_from_to_compass.en})</code></td>
+            <td>{p.est_straight_walk_min} min</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+
+<h2 class="arch-serif">{ui.solarTitle}</h2>
+<p style="color:var(--arch-ink-muted);">{ui.solarDesc}</p>
+
+<div class="arch-kpi-grid">
+  <div class="arch-kpi-card">
+    <span class="arch-kpi-num">{bounds.max_possible_solar_altitude_deg}°</span>
+    <span class="arch-kpi-label">{ui.maxAlt}</span>
+    <span class="arch-kpi-sub">1937-12-13 Solar Noon</span>
+  </div>
+  <div class="arch-kpi-card">
+    <span class="arch-kpi-num">≥ {bounds.min_possible_shadow_to_height_ratio}×</span>
+    <span class="arch-kpi-label">{ui.minShadow}</span>
+    <span class="arch-kpi-sub">Shadow ≥ 1.44× height</span>
+  </div>
+  <div class="arch-kpi-card">
+    <span class="arch-kpi-num">297° → 63°</span>
+    <span class="arch-kpi-label">{ui.validArc}</span>
+    <span class="arch-kpi-sub">WNW → Due North → ENE</span>
+  </div>
+  <div class="arch-kpi-card">
+    <span class="arch-kpi-num">63° – 297°</span>
+    <span class="arch-kpi-label">{ui.forbiddenArc}</span>
+    <span class="arch-kpi-sub">Never southward</span>
+  </div>
+</div>
+
+<div class="arch-guardrail-box" style="margin-bottom:1.25rem;">
+  <strong>Falsification Rule:</strong> {bounds.falsification_rule}
+</div>
+
+<div class="arch-table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>{ui.date}</th>
+        <th>{ui.sunrise}</th>
+        <th>{ui.noon}</th>
+        <th>{ui.noonAlt}</th>
+        <th>{ui.noonShadow}</th>
+        <th>{ui.sunset}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {days.map((d) => (
+        <tr>
+          <td><code>{d.date}</code></td>
+          <td><code>{d.daily_events_utc8.sunrise}</code></td>
+          <td><code>{d.daily_events_utc8.solar_noon}</code></td>
+          <td><code>{d.daily_events_utc8.solar_noon_altitude_deg}°</code></td>
+          <td><code>{d.daily_events_utc8.solar_noon_min_shadow_1m_m} m</code></td>
+          <td><code>{d.daily_events_utc8.sunset}</code></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<h3 class="arch-serif">{ui.dec13Title}</h3>
+<div class="arch-table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>{ui.timeCol}</th>
+        <th>{ui.altCol}</th>
+        <th>{ui.azCol}</th>
+        <th>{ui.shLenCol}</th>
+        <th>{ui.shAzCol}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {dec13Hours.map((h) => (
+        <tr>
+          <td><code>{h.local_time_utc8}</code></td>
+          <td><code>{h.solar_altitude_deg}°</code></td>
+          <td><code>{h.solar_azimuth_deg}° ({h.sun_direction.en})</code></td>
+          <td><code>{h.shadow_length_1m_pole_m !== null ? `${h.shadow_length_1m_pole_m} m` : '—'}</code></td>
+          <td><code>{h.shadow_azimuth_deg !== null ? `${h.shadow_azimuth_deg}° (${h.shadow_direction?.en})` : '—'}</code></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</div>

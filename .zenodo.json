@@ -1,0 +1,23 @@
+{
+  "title": "Nanjing 1937 Primary Sources Open Archive (155 Verified Records, V2-Clean)",
+  "upload_type": "dataset",
+  "description": "Anonymous, read-only, trilingual (Chinese, English, Japanese) open archival index of 155 verified primary records across 14 international repositories (1937–2026), containing 251 hosted public-domain/CC-BY scans, 78 external archive link-only records, WGS-84 six-anchor spatial matrix, Dec 13–18 1937 Meeus/NOAA solar ephemeris, and machine-readable JSON / llms.txt exports.",
+  "creators": [
+    {
+      "name": "Nanjing 1937 Primary Sources Archival Project"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Nanjing 1937",
+    "Primary Historical Archives",
+    "JACAR",
+    "NARA",
+    "IMTFE",
+    "UNWCC",
+    "Digital Humanities",
+    "Open Archival Dataset"
+  ],
+  "language": "mul"
+}

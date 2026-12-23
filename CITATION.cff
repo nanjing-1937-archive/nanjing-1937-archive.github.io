@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "Nanjing 1937 Primary Sources Open Archive (155 Verified Records, V2-Clean)"
+message: "If you use this archival index, structured dataset, or spatial/solar scientific appendices, please cite it using the metadata below."
+type: dataset
+authors:
+  - name: "Nanjing 1937 Primary Sources Archival Project"
+version: "2.0.0-V2-Clean"
+date-released: "2026-12-22"
+doi: "10.5281/zenodo.PENDING"
+repository-code: "https://github.com/nanjing-1937-archive/nanjing-1937-primary-sources"
+url: "https://nanjing-1937-archive.github.io/nanjing-1937-primary-sources/"
+license: "CC-BY-4.0"
+keywords:
+  - "Nanjing 1937"
+  - "primary archival sources"
+  - "JACAR"
+  - "NARA"
+  - "IMTFE"
+  - "UNWCC"
+  - "Yale Divinity Library"
+  - "KB Delpher"
+  - "digital humanities"
+  - "historical geodesy"
+abstract: >-
+  An anonymous, read-only, trilingual (Chinese, English, Japanese) open archival
+  index cataloging 155 verified primary records and empirical datasets (153 core
+  Nanjing primary archival records plus 2 analytical/cross-archival datasets)
+  drawn from 14 international repositories (1937–2026), together with 251
+  hosted public-domain/CC-BY scans, 78 external archive link-only records for
+  strict copyright compliance, a WGS-84 six-anchor spatial matrix, and a
+  Jean Meeus / NOAA solar ephemeris for Nanjing (December 13–18, 1937).

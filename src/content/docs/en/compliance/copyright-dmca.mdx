@@ -1,0 +1,24 @@
+---
+title: Copyright Split, Attribution Ledger & DMCA Compliance
+description: Strict physical isolation between 251 hosted Public Domain / CC-BY scans and 78 external link-only archive records, with full attribution and SHA-256 verification for all 329 cataloged assets.
+tableOfContents: false
+editUrl: false
+---
+
+import CopyrightLedger from '../../../../components/CopyrightLedger.astro';
+
+## Two-Track Copyright Architecture (Proactive DMCA Prevention)
+
+Every visual asset across the **329 cataloged items** underwent conservative copyright hardening prior to static build, establishing an airtight separation:
+
+1. **Hosted Public Domain / CC-BY Scans (`251` files, `github_public_repo_hosting_allowed: true`)**:
+   - Comprises `249` Public Domain / CC0 official archival scans (pre-1947 Japanese government & military files via JACAR/NIDS/MOFA, National Archives of Japan CC0 records, U.S. Federal Government works via NARA/FRUS/CIA/NSA, Japanese National Diet Minutes under Japan Copyright Act Art. 13, pre-1938 public-domain prints, and UNWCC open research microfilms) plus `2` CC-BY attributed reference items.
+   - Stored cleanly by `asset_id` under `public/archives/` with institutional attribution and original SHA-256 hashes (only 7 oversized >2.5 MB images were resized to ≤ 2200 px longest edge for fast web delivery while preserving original SHA-256 records).
+2. **External Archive Link-Only Records (`78` items, `github_public_repo_hosting_allowed: false`)**:
+   - Covers all Koninklijke Bibliotheek (**KB Delpher**) historic newspapers, **Yale Divinity School Library NMP** special collections, **University of Virginia Law Library PWCT** Sutton/Tavenner scans, **National Library of Norway (NB.no, CC BY-NC-ND)**, Hong Kong historic newspapers, and selected WHO IRIS / UK Foreign Office scans.
+   - **Zero image bytes are copied into this repository or static `dist/` build.** Each item is displayed strictly as a structured External Archive Record card linking directly to its official institutional URL.
+3. **Code & Metadata Licenses**: Site source code is licensed under the **MIT License**; trilingual metadata, translations, and scientific appendices are licensed under **CC-BY-4.0**.
+
+## Complete 329-Asset Attribution & Copyright Split Ledger
+
+<CopyrightLedger lang="en" />

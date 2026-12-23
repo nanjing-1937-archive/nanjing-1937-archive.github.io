@@ -1,0 +1,454 @@
+---
+import recordsData from '../data/records_155.json';
+import { withBase } from '../../site.config.mjs';
+
+interface Props {
+  lang: 'zh' | 'en' | 'ja';
+}
+
+const { lang } = Astro.props;
+const { meta, records } = recordsData;
+
+const repoEntries = Object.entries(meta.repositories).map(([key, val]) => ({
+  key,
+  label: val[lang],
+  count: meta.counts.by_repository[key] || 0,
+}));
+
+const countryEntries = Object.entries(meta.countries).map(([key, val]) => ({
+  key,
+  label: val[lang],
+  count: meta.counts.by_country[key] || 0,
+}));
+
+const chainEntries = meta.chains.map((c) => ({
+  id: c.id,
+  label: `${c.id} · ${c[lang]}`,
+}));
+
+const ui = {
+  zh: {
+    searchPlaceholder: '搜索档号、机构、证人、关键词（如 D-3305、C13070825000、1,793、松井、yesterday）…',
+    allCountries: '全部国家/司法源',
+    allRepos: '全部 14 座国际档案馆',
+    allChains: '全部六大证据链',
+    allMedia: '全部附件形态 (251 公版 + 78 外链)',
+    mediaHosted: '仅看含站内公版原页',
+    mediaExternal: '仅看含外部馆藏只链卡片',
+    tierAll: '全部 (155)',
+    showingPrefix: '当前匹配',
+    showingSuffix: '项 / 共 155 项',
+    expandAll: '展开当前项',
+    collapseAll: '折叠全部',
+    reset: '重置筛选',
+    repo: '规范档案机构',
+    rawInst: '原始全宗标注',
+    callNo: '馆藏档号 / 索书号',
+    author: '作者 / 证人 / 签发者',
+    location: '关联地点',
+    crossLinks: '跨馆交叉互锁',
+    officialUrl: '访问官方馆藏源页 ↗',
+    guardrail: '红队核验边界与口径注记',
+    hostedTag: '公版原页',
+    extTag: '外部馆藏只链 (零站内原图)',
+    extBtn: '前往官方馆藏查看原件 ↗',
+    closeModal: '关闭大图',
+  },
+  en: {
+    searchPlaceholder: 'Search ID, call number, archive, witness, keyword (e.g., D-3305, C13070825000, 1,793, yesterday)…',
+    allCountries: 'All Jurisdictions / Countries',
+    allRepos: 'All 14 International Archives',
+    allChains: 'All 6 Cross-Archival Chains',
+    allMedia: 'All Media Modes (251 Hosted + 78 Link-Only)',
+    mediaHosted: 'With Hosted Public Domain Scans',
+    mediaExternal: 'With External Archive Link-Only Cards',
+    tierAll: 'All (155)',
+    showingPrefix: 'Showing',
+    showingSuffix: 'of 155 verified records',
+    expandAll: 'Expand Visible',
+    collapseAll: 'Collapse All',
+    reset: 'Reset Filters',
+    repo: 'Canonical Repository',
+    rawInst: 'Source Archival Citation',
+    callNo: 'Call Number / RefCode',
+    author: 'Author / Witness / Signatory',
+    location: 'Location',
+    crossLinks: 'Cross-Linked Records',
+    officialUrl: 'Official Archive Page ↗',
+    guardrail: 'Red-Team Verification Boundary',
+    hostedTag: 'Public Domain Scan',
+    extTag: 'External Archive Record (0 Local Files)',
+    extBtn: 'Open Original at Official Repository ↗',
+    closeModal: 'Close Viewer',
+  },
+  ja: {
+    searchPlaceholder: 'ID・請求番号・機関・証人・キーワードで検索（例：D-3305、C13070825000、1,793、yesterday）…',
+    allCountries: 'すべての国・法域',
+    allRepos: 'すべての14国際公文書館',
+    allChains: 'すべての六大検証鎖',
+    allMedia: 'すべての収録形態（公版251＋外リンク78）',
+    mediaHosted: 'パブリックドメイン原頁ありのみ',
+    mediaExternal: '外部所蔵リンク専用カードありのみ',
+    tierAll: '全件 (155)',
+    showingPrefix: '表示中',
+    showingSuffix: '件 / 全 155 件',
+    expandAll: '表示項目を展開',
+    collapseAll: 'すべて折りたたむ',
+    reset: '絞り込み解除',
+    repo: '所蔵機関分類',
+    rawInst: '原典機関表記',
+    callNo: '請求番号 / RefCode',
+    author: '作成者・証人・署名者',
+    location: '関連地点',
+    crossLinks: '相互照合レコード',
+    officialUrl: '公式アーカイブ頁を開く ↗',
+    guardrail: '検証上の留保・境界注記',
+    hostedTag: '公版原頁',
+    extTag: '外部所蔵リンク専用（複製ゼロ）',
+    extBtn: '公式アーカイブで原件を確認 ↗',
+    closeModal: '閉じる',
+  },
+}[lang];
+---
+
+<div class="not-content arch-wb">
+<div class="arch-filter-panel" id="arch-catalog-controls">
+  <div class="arch-filter-row">
+    <input
+      type="search"
+      id="arch-q"
+      class="arch-input"
+      placeholder={ui.searchPlaceholder}
+      aria-label={ui.searchPlaceholder}
+    />
+    <select id="arch-country" class="arch-select" aria-label={ui.allCountries}>
+      <option value="">{ui.allCountries}</option>
+      {countryEntries.map((c) => (
+        <option value={c.key}>{c.label} ({c.count})</option>
+      ))}
+    </select>
+    <select id="arch-repo" class="arch-select" aria-label={ui.allRepos}>
+      <option value="">{ui.allRepos}</option>
+      {repoEntries.map((r) => (
+        <option value={r.key}>{r.label} ({r.count})</option>
+      ))}
+    </select>
+  </div>
+
+  <div class="arch-filter-row" style="margin-bottom:0.75rem;">
+    <select id="arch-chain" class="arch-select" aria-label={ui.allChains}>
+      <option value="">{ui.allChains}</option>
+      {chainEntries.map((c) => (
+        <option value={c.id}>{c.label}</option>
+      ))}
+    </select>
+    <select id="arch-media" class="arch-select" aria-label={ui.allMedia}>
+      <option value="">{ui.allMedia}</option>
+      <option value="hosted">{ui.mediaHosted}</option>
+      <option value="external">{ui.mediaExternal}</option>
+    </select>
+  </div>
+
+  <div class="arch-tier-pills" role="group" aria-label="Evidence Tier Filter">
+    <button type="button" class="arch-pill-btn active" data-tier="">{ui.tierAll}</button>
+    <button type="button" class="arch-pill-btn" data-tier="E1">E1 ({meta.counts.by_tier.E1 || 0})</button>
+    <button type="button" class="arch-pill-btn" data-tier="E2">E2 ({meta.counts.by_tier.E2 || 0})</button>
+    <button type="button" class="arch-pill-btn" data-tier="E3">E3 ({meta.counts.by_tier.E3 || 0})</button>
+    <button type="button" class="arch-pill-btn" data-tier="E4">E4 ({meta.counts.by_tier.E4 || 0})</button>
+  </div>
+
+  <div class="arch-status-bar">
+    <div>
+      {ui.showingPrefix} <strong id="arch-visible-count">{records.length}</strong> {ui.showingSuffix}
+    </div>
+    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+      <button type="button" class="arch-pill-btn" id="arch-expand-btn">{ui.expandAll}</button>
+      <button type="button" class="arch-pill-btn" id="arch-collapse-btn">{ui.collapseAll}</button>
+      <button type="button" class="arch-pill-btn" id="arch-reset-btn">{ui.reset}</button>
+    </div>
+  </div>
+</div>
+
+<div class="arch-record-list" id="arch-records-list">
+  {records.map((r) => {
+    const searchBlob = [
+      r.id,
+      r.date_iso,
+      r.title.zh,
+      r.title.en,
+      r.title.ja,
+      r.call_number,
+      r.archive_institution_raw,
+      r.witness_or_author,
+      r.location_name,
+      r.summary[lang],
+      r.verbatim_quote,
+    ]
+      .join(' ')
+      .toLowerCase();
+
+    return (
+      <details
+        class="arch-record-card"
+        id={r.id}
+        data-tier={r.tier_code}
+        data-country={r.country_key}
+        data-repo={r.repo_key}
+        data-chains={r.chains.join(',')}
+        data-hosted={r.hosted_scan_count > 0 ? '1' : '0'}
+        data-external={r.external_link_count > 0 ? '1' : '0'}
+        data-search={searchBlob}
+      >
+        <summary class="arch-record-summary">
+          <div class="arch-record-top">
+            <span class="arch-record-id">#{String(r.index).padStart(3, '0')} · {r.id}</span>
+            <span class="arch-record-date">{r.date_iso}</span>
+            <span class={`arch-badge arch-badge-${r.tier_code}`}>{r.tier_label[lang]}</span>
+            {r.hosted_scan_count > 0 && (
+              <span class="arch-badge arch-badge-hosted">{r.hosted_scan_count} PD</span>
+            )}
+            {r.external_link_count > 0 && (
+              <span class="arch-badge arch-badge-external">{r.external_link_count} EXT</span>
+            )}
+          </div>
+          <div class="arch-record-title">{r.title[lang]}</div>
+          <div class="arch-record-submeta">
+            <span>{r.repo_label[lang]}</span>
+            <span><code>{r.call_number}</code></span>
+          </div>
+        </summary>
+
+        <div class="arch-record-body">
+          <p style="margin:0;font-size:0.89rem;line-height:1.68;color:var(--arch-ink);">{r.summary[lang]}</p>
+
+          <div class="arch-meta-grid">
+            <div class="arch-meta-item"><strong>{ui.repo}:</strong> {r.repo_label[lang]}</div>
+            <div class="arch-meta-item"><strong>{ui.callNo}:</strong> <code>{r.call_number}</code></div>
+            {r.witness_or_author && (
+              <div class="arch-meta-item"><strong>{ui.author}:</strong> {r.witness_or_author}</div>
+            )}
+            {r.location_name && (
+              <div class="arch-meta-item"><strong>{ui.location}:</strong> {r.location_name}</div>
+            )}
+            <div class="arch-meta-item"><strong>{ui.rawInst}:</strong> {r.archive_institution_raw}</div>
+          </div>
+
+          {r.verbatim_quote && (
+            <div class="arch-quote-box">{r.verbatim_quote}</div>
+          )}
+
+          {r.guardrail_zh && (
+            <div class="arch-guardrail-box">
+              <strong>{ui.guardrail}:</strong> {r.guardrail_zh}
+            </div>
+          )}
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem;">
+            {r.source_url && (
+              <a class="arch-btn" href={r.source_url} target="_blank" rel="noopener noreferrer">
+                {ui.officialUrl}
+              </a>
+            )}
+            {r.cross_links_to.length > 0 && (
+              <div style="font-size:0.78rem;color:var(--arch-ink-muted);">
+                <strong>{ui.crossLinks}:</strong>{' '}
+                {r.cross_links_to.map((cid) => (
+                  <a class="arch-cross-chip" href={`#${cid}`}>{cid}</a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {r.assets.length > 0 && (
+            <div class="arch-media-grid">
+              {r.assets.map((a) =>
+                a.hosting_allowed ? (
+                  <div class="arch-scan-card">
+                    <div class="arch-scan-thumb-wrap">
+                      <img
+                        class="arch-scan-thumb"
+                        src={withBase(a.local_file)}
+                        alt={`${r.id} ${a.asset_id}`}
+                        loading="lazy"
+                        data-lightbox-src={withBase(a.local_file)}
+                        data-lightbox-caption={`${r.id} · ${a.asset_id} — ${a.attribution_text} (SHA-256: ${a.original_sha256})`}
+                      />
+                    </div>
+                    <div class="arch-scan-meta">
+                      <div class="arch-scan-id">
+                        <span>{a.asset_id}</span>
+                        <span class="arch-badge arch-badge-hosted" style="font-size:0.64rem;">{ui.hostedTag}</span>
+                      </div>
+                      <div>{a.attribution_text}</div>
+                      <div class="arch-sha">SHA-256: {a.original_sha256.slice(0, 22)}…</div>
+                      {a.source_page_url && (
+                        <a href={a.source_page_url} target="_blank" rel="noopener noreferrer" style="color:var(--arch-vermilion);font-weight:600;text-decoration:none;">
+                          {ui.officialUrl}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <div class="arch-external-card">
+                    <div>
+                      <div class="arch-external-header">
+                        <strong style="font-family:var(--arch-font-mono);font-size:0.8rem;">{a.asset_id}</strong>
+                        <span class="arch-external-tag">{ui.extTag}</span>
+                      </div>
+                      <p style="margin:0.45rem 0 0.3rem;font-size:0.78rem;line-height:1.45;color:var(--arch-ink);">
+                        {a.attribution_text}
+                      </p>
+                      <p style="margin:0 0 0.3rem;font-size:0.73rem;line-height:1.4;color:var(--arch-ink-muted);">
+                        {a.copyright_basis[lang]}
+                      </p>
+                      <div class="arch-sha">Ref SHA-256: {a.original_sha256.slice(0, 18)}…</div>
+                    </div>
+                    <a
+                      class="arch-external-link"
+                      href={a.source_page_url || a.direct_source_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {ui.extBtn}
+                    </a>
+                  </div>
+                )
+              )}
+            </div>
+          )}
+        </div>
+      </details>
+    );
+  })}
+</div>
+
+<div class="arch-lightbox" id="arch-lightbox" role="dialog" aria-modal="true">
+  <div class="arch-lightbox-inner">
+    <img id="arch-lightbox-img" src="" alt="" />
+    <div class="arch-lightbox-bar">
+      <span id="arch-lightbox-caption" style="font-family:var(--arch-font-mono);font-size:0.76rem;"></span>
+      <button type="button" class="arch-lightbox-close" id="arch-lightbox-close">{ui.closeModal}</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script is:inline>
+  (function () {
+    const qEl = document.getElementById('arch-q');
+    const countryEl = document.getElementById('arch-country');
+    const repoEl = document.getElementById('arch-repo');
+    const chainEl = document.getElementById('arch-chain');
+    const mediaEl = document.getElementById('arch-media');
+    const countEl = document.getElementById('arch-visible-count');
+    const listEl = document.getElementById('arch-records-list');
+    const tierBtns = Array.from(document.querySelectorAll('.arch-pill-btn[data-tier]'));
+    const expandBtn = document.getElementById('arch-expand-btn');
+    const collapseBtn = document.getElementById('arch-collapse-btn');
+    const resetBtn = document.getElementById('arch-reset-btn');
+
+    if (!listEl) return;
+    const cards = Array.from(listEl.querySelectorAll('details.arch-record-card'));
+    let activeTier = '';
+
+    function applyFilter() {
+      const q = (qEl?.value || '').trim().toLowerCase();
+      const country = countryEl?.value || '';
+      const repo = repoEl?.value || '';
+      const chain = chainEl?.value || '';
+      const media = mediaEl?.value || '';
+      let visible = 0;
+
+      for (const card of cards) {
+        const matchTier = !activeTier || card.dataset.tier === activeTier;
+        const matchCountry = !country || card.dataset.country === country;
+        const matchRepo = !repo || card.dataset.repo === repo;
+        const matchChain = !chain || (card.dataset.chains || '').split(',').includes(chain);
+        const matchMedia =
+          !media ||
+          (media === 'hosted' && card.dataset.hosted === '1') ||
+          (media === 'external' && card.dataset.external === '1');
+        const matchQ = !q || (card.dataset.search || '').includes(q);
+
+        const ok = matchTier && matchCountry && matchRepo && matchChain && matchMedia && matchQ;
+        card.style.display = ok ? '' : 'none';
+        if (ok) visible++;
+      }
+      if (countEl) countEl.textContent = String(visible);
+    }
+
+    tierBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTier = btn.dataset.tier || '';
+        tierBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        applyFilter();
+      });
+    });
+
+    [qEl, countryEl, repoEl, chainEl, mediaEl].forEach((el) => {
+      el?.addEventListener('input', applyFilter);
+      el?.addEventListener('change', applyFilter);
+    });
+
+    expandBtn?.addEventListener('click', () => {
+      cards.forEach((c) => {
+        if (c.style.display !== 'none') c.open = true;
+      });
+    });
+
+    collapseBtn?.addEventListener('click', () => {
+      cards.forEach((c) => {
+        c.open = false;
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      if (qEl) qEl.value = '';
+      if (countryEl) countryEl.value = '';
+      if (repoEl) repoEl.value = '';
+      if (chainEl) chainEl.value = '';
+      if (mediaEl) mediaEl.value = '';
+      activeTier = '';
+      tierBtns.forEach((b) => b.classList.toggle('active', (b.dataset.tier || '') === ''));
+      applyFilter();
+    });
+
+    function openHashTarget() {
+      const hash = window.location.hash ? window.location.hash.slice(1) : '';
+      if (!hash) return;
+      const target = document.getElementById(hash);
+      if (target && target.tagName === 'DETAILS') {
+        target.style.display = '';
+        target.open = true;
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      }
+    }
+    window.addEventListener('hashchange', openHashTarget);
+    openHashTarget();
+
+    // Lightbox viewer for hosted Public Domain scans
+    const lb = document.getElementById('arch-lightbox');
+    const lbImg = document.getElementById('arch-lightbox-img');
+    const lbCap = document.getElementById('arch-lightbox-caption');
+    const lbClose = document.getElementById('arch-lightbox-close');
+
+    listEl.addEventListener('click', (e) => {
+      const img = e.target.closest('img[data-lightbox-src]');
+      if (!img || !lb || !lbImg || !lbCap) return;
+      lbImg.src = img.dataset.lightboxSrc;
+      lbCap.textContent = img.dataset.lightboxCaption || '';
+      lb.classList.add('open');
+    });
+
+    function closeLb() {
+      lb?.classList.remove('open');
+    }
+    lbClose?.addEventListener('click', closeLb);
+    lb?.addEventListener('click', (e) => {
+      if (e.target === lb) closeLb();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLb();
+    });
+  })();
+</script>

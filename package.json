@@ -1,0 +1,20 @@
+{
+  "name": "nanjing-1937-primary-sources",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Anonymous read-only trilingual open-source primary archival index of 155 verified records from 14 international repositories (1937–2026).",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "prepare:data": "python3 scripts/prepare_data.py",
+    "audit": "python3 scripts/audit_site.py"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.3"
+  }
+}

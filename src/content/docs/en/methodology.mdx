@@ -1,0 +1,48 @@
+---
+title: Methodology, Provenance Tiers & Red-Team Verification Boundaries
+description: Transparent documentation of the V2 four-tier provenance rubric (E1–E4), X-JP-13795 sampling limits, restrained scholarly standards, and mandatory red-team guardrails.
+editUrl: false
+---
+
+## 1. Core Principles: Verifiable, Falsifiable, Restrained
+
+This repository operates as an anonymous, read-only scholarly reference index uniting primary records from **14 international archives and judicial bodies** with standardized call numbers, two-track DMCA-safe copyright isolation, and direct machine readability (`/llms.txt`, `/llms-full.txt`, Schema.org `Dataset` JSON-LD, and CC-BY-4.0 JSON exports).
+
+To uphold academic rigor, the V2-Clean specification eliminates subjective hyperbole and absolutist claims, replacing them with an objective four-tier provenance taxonomy and explicit methodological boundaries.
+
+---
+
+## 2. V2 Four-Tier Provenance Rubric
+
+| Code | Standard Label | Count | Verification Criteria |
+| :---: | :--- | :---: | :--- |
+| **`E1`** | **`E1 Primary Scan Verified`** | **128** | Original archival scans or official microfilm frames visually inspected page-by-page against call numbers and verbatim text (251 Public Domain scans hosted locally; 78 restricted holdings linked externally only). |
+| **`E2`** | **`E2 Official Text`** | **9** | Authoritative digital full texts issued by governments, tribunals, international bodies, or national library APIs (e.g., IMTFE Judgment, MOFA official Q&A, DigitalNZ Papers Past API, Yale NMP published reports). |
+| **`E3`** | **`E3 Secondary Pending Scan`** | **17** | Serious published documentary compilations with ISBNs, Supreme Court of Japan rulings, or cross-archival synthesis entries (e.g., Kaikosha critical editions, Ono Kenji diary collection, `BRIDGE-01`), transparently flagged as awaiting direct scan acquisition. |
+| **`E4`** | **`E4 Empirical Sampled Dataset`** | **1** | Reserved for `X-JP-13795`, the contemporary Japanese-language social discourse baseline dataset, accompanied by explicit sampling bounds and manual inter-annotator audit metrics. |
+
+---
+
+## 3. Sampling Boundaries of `X-JP-13795`
+
+`X-JP-13795` documents recurring denialist and acknowledgement claims on public Japanese-language X (Twitter) posts from January 2025 through December 2026 to anchor archival verification against live discourse:
+
+- **Query & Balanced Time-Window Sampling**: Query `("南京大虐殺" OR "南京事件") lang:ja -is:retweet` across 24 months, partitioned into 8 time slices per month (~3 latest pages per slice), yielding `13,795` deduplicated original posts plus `330` `@grok` replies tracked separately.
+- **Non-Exhaustive, Non-Random Disclaimer**: This dataset is neither a full census nor a probability random sample. **No percentages may be extrapolated to represent the Japanese general public.**
+- **Classifier Breakdown & Manual Audit**: Rule classifier v8 categorizes posts as political/unclear `5,627` (`40.8%`), explicit denial `3,415` (`24.8%`), neutral/news/other `3,251` (`23.6%`), scale dispute `838` (`6.1%`), and explicit acknowledgement `664` (`4.8%`). Among the `4,917` human posts taking an explicit stance on historical occurrence, `69.5%` deny, `17.0%` dispute scale, and `13.5%` acknowledge. Across `195` manually double-checked posts, overall agreement was approximately **`71%`** (`76.7%` across 120 dev posts; `65.3%` across 75 held-out audit posts), with disagreements concentrated on sarcasm, quotation, and political boundary cases.
+
+---
+
+## 4. Mandatory Red-Team Verification Guardrails
+
+1. **Smythe Building Damage Columns (`BW-10`)**: Preserve the exact 1938 Table 11 column labels across all 39,200 urban buildings—**`1.7%` military operations**, **`23.8%` fire**, and **`63.0%` looting** (`86.8%` combined fire + looting)—distinguishing the citywide table from the separate 8-commercial-street arson/chemical-strip dossier (`DL-06`).
+2. **Red Swastika Burial Ledger Reconciliation (`EAST-10` / `EAST-11` / `R6-M1-04` / `DL-08`)**:
+   - IMTFE Exhibit 326 states **`43,071`** total burials (**`41,278`** outside walls + **`1,793`** inside walls), with transparent note of the line-by-line arithmetic re-sum of **`43,123`** (cited as `43,121` in some secondary summaries).
+   - Cross-checked against the March 1938 SMR / Nanjing Special Service Agency Report (`31,791` as of Mar 15: `1,793` inside + `29,998` outside), the Apr 16, 1938 *Osaka Asahi Shimbun* (`NAJ Def. Doc. #2690`: `30,311` outside + `1,793` inside = `32,104`), and the Aug 4, 1938 Thomson & Co. Shanghai chartered accountants' audit (`$2,540` CNC subsidy covering `over 40,000 bodies`).
+   - Preserves Maruyama Susumu's postwar recollection note and transparent methodological caveats on Chongshantang (`EAST-12`), which is not used as a standalone anchor.
+3. **IMTFE Count 55 Executions Strictly Limited to Matsui & Hirota (`EAST-17` / `R6-M3-04`)**: The Tokyo Tribunal explicitly ruled that Muto Akira held a junior staff rank in 1937 and bore no criminal liability for Nanking (his death sentence rested on Sumatra and the Philippines). Executions under Count 55 for Nanking atrocities apply strictly to **Matsui Iwane** and **Hirota Koki**.
+4. **Widows' Shelters Administrative Jurisdiction (`R5-JP-03`)**: In the Feb 14, 1939 IJA Special Service Agency survey of 7 Central China occupied zones, all **`4` widows' shelters** fell exclusively within the **Nanjing Special Service Agency jurisdiction** (including `441` widows at Zaozhou Road alone), with `0` across the other six zones.
+5. **Dutch Press Wire Provenance (`R3-GLOBAL-01`)**: Dec 17–21, 1937 Dutch newspapers (*Bredasche Courant*, *de Volkskrant*) relayed real-time wires from British/American and Reuters correspondents in Nanking or aboard USS *Oahu* rather than Dutch staff correspondents stationed inside the city.
+6. **Clerical Typo Correction (`R6-M1-06`)**: The English burn certificate `Def. Doc. 2764` (`Exh. 3397-A`) mis-transliterates First Demobilization Bureau Archives Chief **Miyama Yozo (美山要蔵)** as `YOSHIYAMA, Yozo` and defense counsel **Jodai Takuzen (上代琢禅)** as `JODAI, Takayoshi`.
+7. **1998 DOJ OSI Exclusion Strictly Separated from Diary Disputes (`R6-M3-08`)**: Cited solely to document statutory U.S. (`INA §212(a)(3)(E)(i)`) and independent Canadian immigration enforcement 61 years after Nanking; it neither cites nor endorses uncorroborated diary passages.
+8. **Search-Boundary Honesty**: Designations of low prior public-web indexing reflect targeted trilingual web searches by call number as of December 2026; because video transcripts and print monographs are not exhaustively searchable online, this archive makes no absolutist exclusivity claims.
